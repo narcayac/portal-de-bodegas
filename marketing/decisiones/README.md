@@ -90,8 +90,20 @@ habría razón para hacerlo. El de LinkedIn es una ficha aplicable a la propia
 operación, que es lo que se guarda en esa plataforma.
 
 Las ramas van en panel y no sueltas sobre el fondo: a texto pelado la ficha
-dejaba un hueco muerto al medio. Y el bloque va centrado verticalmente, no
-anclado arriba, para que el espacio sobrante se lea como margen.
+dejaba un hueco muerto al medio.
+
+**El documento también lleva ritmo.** La primera versión tenía las cinco
+fichas idénticas y se veía tan monótona como el carrusel antes de las fotos.
+Ahora cada ficha abre con una banda visual de 330 px —foto o diagrama, los
+mismos del carrusel y en el mismo orden—, así que la secuencia completa
+alterna igual: foto, diagrama, foto, diagrama, foto, diagrama, foto.
+
+## La voz es siempre tú
+
+Ni en Instagram ni en LinkedIn se habla de usted. Una versión del post se
+escribió en usted con el argumento de que el lector de LinkedIn es más
+senior; es un error: rompe la voz del resto de las piezas y suena a otra
+empresa. Tú en todo, en las láminas y en el texto.
 
 Ojo con el alcance: desde la página de empresa esto va a llegar a poca
 gente. Publicado desde un perfil personal rinde bastante más, y tanto el

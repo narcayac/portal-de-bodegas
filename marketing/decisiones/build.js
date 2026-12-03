@@ -82,18 +82,25 @@ const caja = (x, y, w, h, relleno) =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3"
      fill="${relleno ? "#fff" : "none"}" stroke="#fff" stroke-width="3.4"/>`;
 
-const lienzo = (contenido) => `
+// Los diagramas se guardan como contenido crudo del SVG: el carrusel y el
+// documento los colocan distinto, así que el envoltorio lo pone cada uno.
+const diagIG = (contenido) => `
 <div style="position:absolute;top:300px;left:50%;transform:translate(-50%,-50%)">
   <svg width="300" height="270" viewBox="0 0 300 270" fill="none">${contenido}</svg>
 </div>`;
 
+const diagLI = (contenido) => `
+<div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)">
+  <svg width="200" height="180" viewBox="0 0 300 270" fill="none">${contenido}</svg>
+</div>`;
+
 // Suelo: seis bultos a piso, ancho y bajo.
-const diagSuelo = lienzo(`
+const D_SUELO = (`
   ${[0, 1, 2, 3, 4, 5].map((i) => caja(16 + (i % 3) * 92, 150 + Math.floor(i / 3) * 56, 76, 46, i < 3)).join("")}
   <line x1="6" y1="256" x2="294" y2="256" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`);
 
 // Altura: los mismos seis bultos apilados, con los largueros del rack.
-const diagAltura = lienzo(`
+const D_ALTURA = (`
   ${[0, 1, 2, 3, 4, 5].map((i) => caja(92 + (i % 2) * 62, 38 + Math.floor(i / 2) * 72, 54, 46, i < 2)).join("")}
   ${[0, 1, 2].map((i) => `<line x1="80" y1="${90 + i * 72}" x2="220" y2="${90 + i * 72}" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>`).join("")}
   <line x1="80" y1="30" x2="80" y2="256" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>
@@ -101,21 +108,21 @@ const diagAltura = lienzo(`
   <line x1="6" y1="256" x2="294" y2="256" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`);
 
 // Plazo largo: una barra continua.
-const diagPlazoLargo = lienzo(`
+const D_PLAZO_LARGO = (`
   <rect x="16" y="112" width="268" height="52" rx="4" fill="#fff"/>
   <line x1="16" y1="196" x2="284" y2="196" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>
   <line x1="16" y1="186" x2="16" y2="206" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>
   <line x1="284" y1="186" x2="284" y2="206" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>`);
 
 // Plazo corto: tres tramos con espacio entre medio.
-const diagPlazoCorto = lienzo(`
+const D_PLAZO_CORTO = (`
   ${[0, 1, 2].map((i) => `<rect x="${16 + i * 94}" y="112" width="74" height="52" rx="4"
      fill="${i === 0 ? "#fff" : "none"}" stroke="#fff" stroke-width="3.4"/>`).join("")}
   ${[0, 1, 2].map((i) => `<line x1="${16 + i * 94}" y1="196" x2="${90 + i * 94}" y2="196"
      stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>`).join("")}`);
 
 // Cliente: muchos destinos dispersos alrededor de un punto.
-const diagCliente = lienzo(`
+const D_CLIENTE = (`
   <circle cx="150" cy="138" r="21" fill="#fff"/>
   ${[[52, 58], [248, 64], [38, 196], [252, 200], [150, 36], [150, 244]].map(
     ([x, y]) => `<circle cx="${x}" cy="${y}" r="11" fill="none" stroke="#fff" stroke-width="3.4"/>
@@ -123,7 +130,7 @@ const diagCliente = lienzo(`
         stroke-dasharray="7 7" stroke-linecap="round"/>`).join("")}`);
 
 // Ruta: un eje recto y el recinto colgando de él.
-const diagRuta = lienzo(`
+const D_RUTA = (`
   <line x1="18" y1="86" x2="282" y2="86" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
   <line x1="18" y1="112" x2="282" y2="112" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
   ${[0, 1, 2, 3, 4].map((i) => `<line x1="${34 + i * 58}" y1="99" x2="${66 + i * 58}" y2="99"
@@ -170,7 +177,8 @@ const slidePar = (par, n, total) => {
     par.tipo === "foto"
       ? mitadFoto(photo(par.a.foto.id, par.a.foto.n), par.a.foto.pos, "izq") +
         mitadFoto(photo(par.b.foto.id, par.b.foto.n), par.b.foto.pos, "der")
-      : mitadPlana(C.slate, par.a.diagrama, "izq") + mitadPlana(C.navy, par.b.diagrama, "der");
+      : mitadPlana(C.slate, diagIG(par.a.diagrama), "izq") +
+        mitadPlana(C.navy, diagIG(par.b.diagrama), "der");
 
   return shell(`
 <div class="slide">
@@ -210,13 +218,13 @@ const slideCierre = (p, total) =>
 // dejaba un hueco muerto al medio de la lámina.
 const rama = (etiqueta, cond, luego) => `
 <div style="background:rgba(255,255,255,.055);border-left:4px solid ${C.blue};
-  padding:30px 34px 32px;margin-top:34px">
+  padding:24px 30px 26px;margin-top:26px">
   <div style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:20px;
     letter-spacing:.2em;text-transform:uppercase;color:${C.blueLight}">${etiqueta}</div>
-  <div style="font-family:Inter,sans-serif;font-weight:400;font-size:33px;line-height:1.34;
-    color:#fff;margin-top:16px">${cond}</div>
-  <div style="font-family:Inter,sans-serif;font-weight:300;font-size:30px;line-height:1.38;
-    color:${C.blueLight};margin-top:16px">&rarr;&nbsp; ${luego}</div>
+  <div style="font-family:Inter,sans-serif;font-weight:400;font-size:31px;line-height:1.32;
+    color:#fff;margin-top:14px">${cond}</div>
+  <div style="font-family:Inter,sans-serif;font-weight:300;font-size:28px;line-height:1.36;
+    color:${C.blueLight};margin-top:14px">&rarr;&nbsp; ${luego}</div>
 </div>`;
 
 const liPortada = (p, total) =>
@@ -238,21 +246,46 @@ const liPortada = (p, total) =>
   ${brandRow(true, `1 / ${total}`)}
 </div>`);
 
+// Banda visual superior. Misma lógica de ritmo que el carrusel: foto donde la
+// imagen es el argumento, diagrama donde no. Sin ella las cinco fichas se ven
+// iguales entre sí, que fue el reparo de la primera versión.
+const BANDA = 330;
+
+const bandaLI = (par) => {
+  const mitad = (contenido, lado) => `
+    <div style="position:absolute;top:0;${lado === "izq" ? "left:0" : "left:540px"};
+      width:540px;height:${BANDA}px;overflow:hidden;${
+        par.tipo === "diagrama" ? `background:${lado === "izq" ? C.slate : C.navy}` : ""
+      }">${contenido}</div>`;
+
+  const foto = (f) => `
+    <img src="${photo(f.id, f.n)}" style="position:absolute;inset:0;width:100%;height:100%;
+      object-fit:cover;object-position:${f.pos}">
+    <div style="position:absolute;inset:0;background:${C.navy};opacity:.34"></div>`;
+
+  return (
+    (par.tipo === "foto"
+      ? mitad(foto(par.a.foto), "izq") + mitad(foto(par.b.foto), "der")
+      : mitad(diagLI(par.a.diagrama), "izq") + mitad(diagLI(par.b.diagrama), "der")) +
+    `<div style="position:absolute;top:${BANDA}px;left:0;right:0;height:5px;background:${C.blue}"></div>`
+  );
+};
+
 const liFicha = (par, n, total) =>
   shell(`
 <div class="slide">
   <div style="position:absolute;inset:0;background:
     radial-gradient(130% 85% at 16% 0%, #0d2444 0%, ${C.navy} 62%)"></div>
-  <div style="position:absolute;left:72px;right:72px;top:${Math.round(H / 2) - 60}px;
-    transform:translateY(-50%)">
+  ${bandaLI(par)}
+  <div style="position:absolute;left:72px;right:72px;top:${BANDA + 56}px">
     <div class="eyebrow">Decisi&oacute;n ${String(n - 1).padStart(2, "0")} de 05</div>
-    <div class="rule"></div>
-    <h2 style="font-size:54px;margin-top:0">${par.li.pregunta}</h2>
+    <div class="rule" style="margin:22px 0 28px"></div>
+    <h2 style="font-size:44px;margin-top:0">${par.li.pregunta}</h2>
     ${rama("Si", par.li.a.cond, par.li.a.luego)}
     ${rama("Si en cambio", par.li.b.cond, par.li.b.luego)}
-    <div style="border-top:1px solid rgba(255,255,255,.18);margin-top:42px;padding-top:26px;
-      font-family:Inter,sans-serif;font-weight:300;font-size:24px;line-height:1.46;
-      color:rgba(255,255,255,.64)">${par.li.nota}</div>
+    <div style="border-top:1px solid rgba(255,255,255,.18);margin-top:28px;padding-top:22px;
+      font-family:Inter,sans-serif;font-weight:300;font-size:22px;line-height:1.42;
+      color:rgba(255,255,255,.62)">${par.li.nota}</div>
   </div>
   ${brandRow(true, `${n} / ${total}`)}
 </div>`);
@@ -268,7 +301,7 @@ const liCierre = (p, total) =>
   <div style="position:absolute;left:72px;right:72px;top:400px">
     <div class="eyebrow">Portal de Bodegas &middot; San Bernardo</div>
     <div class="rule"></div>
-    <h1 style="font-size:62px">&iquest;Cu&aacute;l de las cinco<br>se discute m&aacute;s<br>en su operaci&oacute;n?</h1>
+    <h1 style="font-size:62px">&iquest;Cu&aacute;l de las cinco<br>se discute m&aacute;s<br>en tu operaci&oacute;n?</h1>
     <div class="sub" style="margin-top:30px">
       Cinco recintos propios desde 180 m&sup2;, con trato directo con el propietario.
       Publicamos un informe del mercado industrial cada mes.
@@ -308,8 +341,8 @@ const ESTO_O_ESTO = {
         nota: "Referencia: 4 a 6 metros de altura libre bastan para bodegaje simple; para racks selectivos, 8 o m&aacute;s.",
       },
       tipo: "diagrama",
-      a: { txt: "M&aacute;s metros<br>cuadrados", diagrama: diagSuelo },
-      b: { txt: "M&aacute;s altura<br>&uacute;til", diagrama: diagAltura },
+      a: { txt: "M&aacute;s metros<br>cuadrados", diagrama: D_SUELO },
+      b: { txt: "M&aacute;s altura<br>&uacute;til", diagrama: D_ALTURA },
       criterio:
         "La altura libre bajo cercha define cu&aacute;ntas posiciones de rack montas. Para " +
         "bodegaje simple bastan 4 a 6 metros; para racks selectivos, 8 o m&aacute;s. M&aacute;s " +
@@ -344,8 +377,8 @@ const ESTO_O_ESTO = {
         nota: "El plazo es la moneda con la que se negocia el canon: estabilidad para el propietario, precio para el arrendatario.",
       },
       tipo: "diagrama",
-      a: { txt: "Contrato largo,<br>mejor precio", diagrama: diagPlazoLargo },
-      b: { txt: "Contrato corto,<br>m&aacute;s flexible", diagrama: diagPlazoCorto },
+      a: { txt: "Contrato largo,<br>mejor precio", diagrama: D_PLAZO_LARGO },
+      b: { txt: "Contrato corto,<br>m&aacute;s flexible", diagrama: D_PLAZO_CORTO },
       criterio:
         "El plazo es la moneda con la que se negocia el canon. Operaci&oacute;n estable, plazo " +
         "largo. Creciendo r&aacute;pido, la flexibilidad vale m&aacute;s que el descuento.",
@@ -378,8 +411,8 @@ const ESTO_O_ESTO = {
         nota: "Cuenta los viajes de cada tipo durante un mes antes de decidir. La intuici&oacute;n suele equivocarse ac&aacute;.",
       },
       tipo: "diagrama",
-      a: { txt: "Cerca<br>del cliente", diagrama: diagCliente },
-      b: { txt: "Cerca de<br>la carretera", diagrama: diagRuta },
+      a: { txt: "Cerca<br>del cliente", diagrama: D_CLIENTE },
+      b: { txt: "Cerca de<br>la carretera", diagrama: D_RUTA },
       criterio:
         "Si tu costo est&aacute; en el &uacute;ltimo kil&oacute;metro, manda el cliente. Si " +
         "est&aacute; en los camiones que entran y salen, manda la ruta. Cuenta los viajes de " +

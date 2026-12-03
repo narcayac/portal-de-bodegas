@@ -2,11 +2,11 @@ Cinco decisiones de bodega que no tienen respuesta obvia.
 
 Ninguna se gana con una regla general. Todas dependen de un dato que la empresa ya tiene y rara vez mira:
 
-Techo o patio → qué porcentaje de tu inventario necesita techo de verdad
 Suelo o altura → si tu carga apila y el racking es viable
+Techo o patio → qué porcentaje de tu inventario necesita techo de verdad
+Plazo o libertad → si tu operación es estable o está creciendo
+Hoy o en dos años → si puedes crecer sin cambiar de dirección
 Cliente o ruta → dónde está tu costo, en el último kilómetro o en los camiones
-Plazo largo o flexible → si tu operación es estable o está creciendo
-Metros de hoy o de mañana → si puedes crecer sin cambiar de dirección
 
 Desliza para ver el criterio de cada una.
 

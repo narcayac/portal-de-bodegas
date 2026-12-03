@@ -34,13 +34,37 @@ formato.
 
 ## Estructura
 
-1. **Portada** — pantalla partida con "Esto / esto", y abajo el título.
-2. a 6. **Un par por lámina** — las dos opciones arriba en pantalla
-   partida, con la "o" al centro; abajo, en blanco, "lo que decide".
-3. **Cierre** — navy, y la pregunta de vuelta al lector.
+1. **Portada** — foto a sangre con "Esto / esto" encima, y abajo el título.
+2. a 6. **Un par por lámina** — las dos opciones arriba, con la "o" al
+   centro; abajo, en blanco, "lo que decide".
+3. **Cierre** — foto a sangre y la pregunta de vuelta al lector.
 
-La mitad blanca es deliberada: separa la pregunta (arriba, partida, oscura)
-de la respuesta (abajo, unificada, clara).
+La mitad blanca es deliberada: separa la pregunta (arriba, oscura) de la
+respuesta (abajo, unificada, clara). Es lo único constante entre láminas.
+
+## El ritmo: foto, diagrama, foto, diagrama
+
+La primera versión eran cinco láminas idénticas de color plano, cambiando
+solo las palabras. Se veía monótona y con razón.
+
+Ahora **la zona de pregunta alterna foto y diagrama, y nunca se repite dos
+láminas seguidas**. Con portada y cierre a sangre completa, la secuencia de
+las siete queda: foto, diagrama, foto, diagrama, foto, diagrama, foto.
+
+Eso obliga a un detalle de orden: hay dos pares con foto y tres con
+diagrama, así que **el carrusel tiene que abrir con un par de diagrama**.
+Si se abre con foto, los dos diagramas sobrantes quedan pegados al final.
+Si se agrega o quita un par, hay que rehacer la cuenta.
+
+### Fotos solo donde ilustran
+
+"Techo o patio" tiene foto porque hay una imagen de carga a la intemperie y
+otra de nave techada: la foto *es* el argumento. "Contrato largo o corto" no
+tiene foto porque ninguna imagen del banco dice eso, y ponerle una de
+archivo sería relleno decorativo — que se nota más que el color plano.
+
+Los diagramas son del mismo idioma que los íconos del sistema: trazo
+grueso, relleno sólido, sin degradados.
 
 ## El cierre no pide WhatsApp
 

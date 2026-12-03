@@ -75,16 +75,30 @@ persona pedirle una conversación de venta es un salto demasiado grande: el
 enlace de la bio recibió un clic en noventa días. El WhatsApp queda para el
 contenido de propiedad, donde el lector ya está tibio.
 
-## El par de LinkedIn
+## Dos piezas, un contenido
 
-`salida/<id>/linkedin-post.txt` **no es el caption de este carrusel**: es un
-post de texto independiente que toma las mismas cinco decisiones y las
-responde largo. Instagram pregunta, LinkedIn responde. Se publican el mismo
-día y no se pisan.
+`build.js` produce **dos salidas distintas del mismo contenido**:
 
-Ojo con el alcance: desde la página de empresa ese post va a llegar a poca
-gente. Publicado desde un perfil personal rinde bastante más y el texto
-sirve igual.
+| Carpeta | Para | Tratamiento |
+|---|---|---|
+| `salida/<id>/` | Instagram | Carrusel "esto o esto": pantalla partida, la "o" al centro, ritmo de foto y diagrama |
+| `salida/<id>-linkedin/` | LinkedIn | Documento de fichas: cada decisión con sus dos ramas (*si pasa esto, entonces aquello*) y la nota de criterio |
+
+**Instagram pregunta; LinkedIn entrega la herramienta.** Esa es la diferencia
+que justifica publicar las dos: si fueran la misma pieza con otro logo, no
+habría razón para hacerlo. El de LinkedIn es una ficha aplicable a la propia
+operación, que es lo que se guarda en esa plataforma.
+
+Las ramas van en panel y no sueltas sobre el fondo: a texto pelado la ficha
+dejaba un hueco muerto al medio. Y el bloque va centrado verticalmente, no
+anclado arriba, para que el espacio sobrante se lea como margen.
+
+Ojo con el alcance: desde la página de empresa esto va a llegar a poca
+gente. Publicado desde un perfil personal rinde bastante más, y tanto el
+documento como el texto sirven igual.
+
+El texto que acompaña al documento está en
+`salida/<id>-linkedin/texto-del-post.txt`.
 
 ## Cómo generar
 

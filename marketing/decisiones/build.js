@@ -201,6 +201,82 @@ const slideCierre = (p, total) =>
   ${brandRow(true, `${total} / ${total}`)}
 </div>`);
 
+// ── Documento de LinkedIn ─────────────────────────────────────────────────────
+// Mismo contenido, otro tratamiento. Instagram pregunta; LinkedIn entrega la
+// herramienta: cada decisión como ficha con sus dos ramas ("si pasa esto,
+// entonces aquello"). Sin pantalla partida y sin la "o" — si fuera la misma
+// pieza con otro logo, no habría razón para publicar las dos.
+// Las ramas van en panel y no sueltas sobre el fondo: a texto pelado la ficha
+// dejaba un hueco muerto al medio de la lámina.
+const rama = (etiqueta, cond, luego) => `
+<div style="background:rgba(255,255,255,.055);border-left:4px solid ${C.blue};
+  padding:30px 34px 32px;margin-top:34px">
+  <div style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:20px;
+    letter-spacing:.2em;text-transform:uppercase;color:${C.blueLight}">${etiqueta}</div>
+  <div style="font-family:Inter,sans-serif;font-weight:400;font-size:33px;line-height:1.34;
+    color:#fff;margin-top:16px">${cond}</div>
+  <div style="font-family:Inter,sans-serif;font-weight:300;font-size:30px;line-height:1.38;
+    color:${C.blueLight};margin-top:16px">&rarr;&nbsp; ${luego}</div>
+</div>`;
+
+const liPortada = (p, total) =>
+  shell(`
+<div class="slide">
+  <img src="${photo(p.portada.id, p.portada.n)}" style="position:absolute;inset:0;
+    width:100%;height:100%;object-fit:cover;object-position:${p.portada.pos}">
+  <div style="position:absolute;inset:0;background:${C.navy};opacity:.68"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(to top,
+    ${C.navy}f5 0%, ${C.navy}cc 32%, ${C.navy}66 60%, transparent 86%)"></div>
+  <div style="position:absolute;left:72px;right:72px;top:420px">
+    <div class="eyebrow">Gu&iacute;a de criterios</div>
+    <div class="rule"></div>
+    <h1 style="font-size:72px">Cinco decisiones<br>antes de arrendar<br>una bodega</h1>
+    <div class="sub" style="margin-top:30px">
+      Ninguna tiene respuesta universal. Todas tienen un criterio que las resuelve.
+    </div>
+  </div>
+  ${brandRow(true, `1 / ${total}`)}
+</div>`);
+
+const liFicha = (par, n, total) =>
+  shell(`
+<div class="slide">
+  <div style="position:absolute;inset:0;background:
+    radial-gradient(130% 85% at 16% 0%, #0d2444 0%, ${C.navy} 62%)"></div>
+  <div style="position:absolute;left:72px;right:72px;top:${Math.round(H / 2) - 60}px;
+    transform:translateY(-50%)">
+    <div class="eyebrow">Decisi&oacute;n ${String(n - 1).padStart(2, "0")} de 05</div>
+    <div class="rule"></div>
+    <h2 style="font-size:54px;margin-top:0">${par.li.pregunta}</h2>
+    ${rama("Si", par.li.a.cond, par.li.a.luego)}
+    ${rama("Si en cambio", par.li.b.cond, par.li.b.luego)}
+    <div style="border-top:1px solid rgba(255,255,255,.18);margin-top:42px;padding-top:26px;
+      font-family:Inter,sans-serif;font-weight:300;font-size:24px;line-height:1.46;
+      color:rgba(255,255,255,.64)">${par.li.nota}</div>
+  </div>
+  ${brandRow(true, `${n} / ${total}`)}
+</div>`);
+
+const liCierre = (p, total) =>
+  shell(`
+<div class="slide">
+  <img src="${photo(p.cierre.id, p.cierre.n)}" style="position:absolute;inset:0;
+    width:100%;height:100%;object-fit:cover;object-position:${p.cierre.pos}">
+  <div style="position:absolute;inset:0;background:${C.navy};opacity:.7"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(to top,
+    ${C.navy}f5 0%, ${C.navy}cc 32%, ${C.navy}66 60%, transparent 86%)"></div>
+  <div style="position:absolute;left:72px;right:72px;top:400px">
+    <div class="eyebrow">Portal de Bodegas &middot; San Bernardo</div>
+    <div class="rule"></div>
+    <h1 style="font-size:62px">&iquest;Cu&aacute;l de las cinco<br>se discute m&aacute;s<br>en su operaci&oacute;n?</h1>
+    <div class="sub" style="margin-top:30px">
+      Cinco recintos propios desde 180 m&sup2;, con trato directo con el propietario.
+      Publicamos un informe del mercado industrial cada mes.
+    </div>
+  </div>
+  ${brandRow(true, `${total} / ${total}`)}
+</div>`);
+
 // ── Contenido ─────────────────────────────────────────────────────────────────
 // REGLA DEL FORMATO: ningún par puede tener una respuesta que siempre
 // favorezca a Portal de Bodegas. Ver README.
@@ -223,6 +299,14 @@ const ESTO_O_ESTO = {
   pares: [
     {
       tema: "Suelo o altura",
+      li: {
+        pregunta: "&iquest;M&aacute;s metros cuadrados,<br>o m&aacute;s altura &uacute;til?",
+        a: { cond: "Tu carga apila y la rotaci&oacute;n permite racking",
+             luego: "La altura rinde m&aacute;s capacidad por peso de arriendo" },
+        b: { cond: "Manejas bultos no apilables o de rotaci&oacute;n muy alta",
+             luego: "Manda el suelo: necesitas frente de picking, no niveles" },
+        nota: "Referencia: 4 a 6 metros de altura libre bastan para bodegaje simple; para racks selectivos, 8 o m&aacute;s.",
+      },
       tipo: "diagrama",
       a: { txt: "M&aacute;s metros<br>cuadrados", diagrama: diagSuelo },
       b: { txt: "M&aacute;s altura<br>&uacute;til", diagrama: diagAltura },
@@ -233,6 +317,14 @@ const ESTO_O_ESTO = {
     },
     {
       tema: "Techo o patio",
+      li: {
+        pregunta: "&iquest;Todo bajo techo,<br>o afuera lo que aguante?",
+        a: { cond: "Tu inventario es mercader&iacute;a sensible a la intemperie",
+             luego: "Todo bajo techo, y el patio solo para maniobra" },
+        b: { cond: "Guardas contenedores, maquinaria, &aacute;ridos o materiales",
+             luego: "Esa carga sale al patio y libera bodega para lo que s&iacute; necesita techo" },
+        nota: "La pregunta no es cu&aacute;ntos metros necesitas, sino qu&eacute; porcentaje de tu inventario necesita estar bajo techo.",
+      },
       tipo: "foto",
       a: { txt: "Todo<br>bajo techo", foto: { id: "acacias-seis", n: 3, pos: "50% 50%" } },
       b: { txt: "Afuera lo<br>que aguante", foto: { id: "bosque-catemito", n: 4, pos: "46% 62%" } },
@@ -243,6 +335,14 @@ const ESTO_O_ESTO = {
     },
     {
       tema: "Plazo o libertad",
+      li: {
+        pregunta: "&iquest;Contrato largo con mejor precio,<br>o corto con flexibilidad?",
+        a: { cond: "Tu operaci&oacute;n es estable y el volumen es previsible",
+             luego: "El plazo largo se paga en mejor canon" },
+        b: { cond: "Est&aacute;s creciendo r&aacute;pido o tu demanda es estacional",
+             luego: "La flexibilidad vale m&aacute;s que el descuento" },
+        nota: "El plazo es la moneda con la que se negocia el canon: estabilidad para el propietario, precio para el arrendatario.",
+      },
       tipo: "diagrama",
       a: { txt: "Contrato largo,<br>mejor precio", diagrama: diagPlazoLargo },
       b: { txt: "Contrato corto,<br>m&aacute;s flexible", diagrama: diagPlazoCorto },
@@ -252,6 +352,14 @@ const ESTO_O_ESTO = {
     },
     {
       tema: "Hoy o en dos a&ntilde;os",
+      li: {
+        pregunta: "&iquest;Los metros de hoy,<br>o los que vas a necesitar?",
+        a: { cond: "Tu crecimiento es incierto o va a m&aacute;s de tres a&ntilde;os",
+             luego: "Arrienda lo de hoy y no pagues metros que no usas" },
+        b: { cond: "Tienes un plan de crecimiento con fechas",
+             luego: "Conviene el recinto que te deje crecer sin cambiar de direcci&oacute;n" },
+        nota: "Mudarse cuesta bastante m&aacute;s que arrendar metros de m&aacute;s durante un tiempo &mdash; pero solo si el crecimiento ocurre.",
+      },
       tipo: "foto",
       a: { txt: "Los metros<br>de hoy", foto: { id: "alto-las-acacias", n: 1, pos: "50% 54%" } },
       b: { txt: "Los de dentro<br>de dos a&ntilde;os", foto: { id: "alto-las-acacias", n: 4, pos: "50% 52%" } },
@@ -261,6 +369,14 @@ const ESTO_O_ESTO = {
     },
     {
       tema: "Cliente o ruta",
+      li: {
+        pregunta: "&iquest;Cerca del cliente,<br>o cerca de la carretera?",
+        a: { cond: "Tu costo est&aacute; en el &uacute;ltimo kil&oacute;metro: despachos chicos y dispersos",
+             luego: "Manda la cercan&iacute;a al cliente" },
+        b: { cond: "Tu costo est&aacute; en los camiones: recepci&oacute;n consolidada, despacho por volumen",
+             luego: "Manda el acceso a ruta" },
+        nota: "Cuenta los viajes de cada tipo durante un mes antes de decidir. La intuici&oacute;n suele equivocarse ac&aacute;.",
+      },
       tipo: "diagrama",
       a: { txt: "Cerca<br>del cliente", diagrama: diagCliente },
       b: { txt: "Cerca de<br>la carretera", diagrama: diagRuta },
@@ -286,16 +402,8 @@ const TODOS = [ESTO_O_ESTO];
   const browser = await chromium.launch({ executablePath: CHROME });
   const page = await browser.newPage({ viewport: { width: W, height: H } });
 
-  for (const p of posts) {
-    const total = p.pares.length + 2;
-    const laminas = [
-      slidePortada(p, total),
-      ...p.pares.map((par, i) => slidePar(par, i + 2, total)),
-      slideCierre(p, total),
-    ];
-    const dir = path.join(__dirname, "salida", p.id);
+  const render = async (laminas, dir) => {
     fs.mkdirSync(dir, { recursive: true });
-
     for (let i = 0; i < laminas.length; i++) {
       await page.setContent(laminas[i], { waitUntil: "load" });
       await page.evaluate(() => document.fonts.ready);
@@ -303,7 +411,28 @@ const TODOS = [ESTO_O_ESTO];
         path: path.join(dir, `slide-${String(i + 1).padStart(2, "0")}.png`),
       });
     }
-    console.log(`✓ ${p.nombre} — ${laminas.length} láminas en salida/${p.id}/`);
+  };
+
+  for (const p of posts) {
+    const total = p.pares.length + 2;
+
+    // Instagram: carrusel "esto o esto", con ritmo de foto y diagrama.
+    const ig = [
+      slidePortada(p, total),
+      ...p.pares.map((par, i) => slidePar(par, i + 2, total)),
+      slideCierre(p, total),
+    ];
+    await render(ig, path.join(__dirname, "salida", p.id));
+    console.log(`✓ Instagram — ${ig.length} láminas en salida/${p.id}/`);
+
+    // LinkedIn: documento de fichas, mismo contenido y otro tratamiento.
+    const li = [
+      liPortada(p, total),
+      ...p.pares.map((par, i) => liFicha(par, i + 2, total)),
+      liCierre(p, total),
+    ];
+    await render(li, path.join(__dirname, "salida", `${p.id}-linkedin`));
+    console.log(`✓ LinkedIn  — ${li.length} láminas en salida/${p.id}-linkedin/`);
   }
 
   await browser.close();

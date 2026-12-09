@@ -1,5 +1,5 @@
 import "./globals.css";
-import { Fraunces, Inter, IBM_Plex_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import Navbar from "../components/Navbar";
@@ -9,28 +9,36 @@ import GoogleAnalytics from "../components/GoogleAnalytics";
 import TrackingEvents from "../components/TrackingEvents";
 import { SITE } from "../lib/data";
 
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal"],
+// Fonts are self-hosted (app/fonts/, latin subset, same files Google Fonts
+// serves) so the build never depends on fetching fonts.googleapis.com — on
+// Vercel that fetch broke the build with next/font/google in Next 14.2.
+const fraunces = localFont({
+  src: "./fonts/Fraunces-latin.woff2",
+  weight: "400 700",
+  style: "normal",
   variable: "--font-fraunces",
   display: "swap",
 });
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+const inter = localFont({
+  src: "./fonts/Inter-latin.woff2",
+  weight: "300 600",
+  style: "normal",
   variable: "--font-inter",
   display: "swap",
 });
-const mono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const mono = localFont({
+  src: [
+    { path: "./fonts/IBMPlexMono-400-latin.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/IBMPlexMono-500-latin.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/IBMPlexMono-600-latin.woff2", weight: "600", style: "normal" },
+  ],
   variable: "--font-mono",
   display: "swap",
 });
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["700", "800"],
+const jakarta = localFont({
+  src: "./fonts/PlusJakartaSans-latin.woff2",
+  weight: "700 800",
+  style: "normal",
   variable: "--font-jakarta",
   display: "swap",
 });

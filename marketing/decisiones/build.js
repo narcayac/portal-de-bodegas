@@ -304,7 +304,7 @@ const liCierre = (p, total) =>
     <h1 style="font-size:62px">&iquest;Cu&aacute;l de las cinco<br>se discute m&aacute;s<br>en tu operaci&oacute;n?</h1>
     <div class="sub" style="margin-top:30px">
       Cinco recintos propios desde 180 m&sup2;, con trato directo con el propietario.
-      Publicamos un informe del mercado industrial cada mes.
+      Seguimos el mercado industrial de la RM y publicamos lo que encontramos.
     </div>
   </div>
   ${brandRow(true, `${total} / ${total}`)}
@@ -327,8 +327,8 @@ const ESTO_O_ESTO = {
   cierreKicker: "Esto o esto &middot; Cinco decisiones",
   cierreTitulo: "&iquest;En cu&aacute;l no<br>est&aacute;s de acuerdo?",
   cierreSub:
-    "Publicamos un informe del mercado industrial de la Regi&oacute;n Metropolitana " +
-    "cada mes. S&iacute;guenos para el pr&oacute;ximo.",
+    "Seguimos el mercado industrial de la Regi&oacute;n Metropolitana y publicamos lo " +
+    "que encontramos, con las fuentes a la vista. S&iacute;guenos para el pr&oacute;ximo informe.",
   pares: [
     {
       tema: "Suelo o altura",

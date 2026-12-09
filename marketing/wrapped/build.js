@@ -139,15 +139,27 @@ const laminas = [
   // 1 · Portada
   () => shell(`
 <div class="slide">
-  ${fondoFoto("el-barrancon", 1, "50% 46%", 0.5)}
-  ${cabecera(true)}
-  <div style="position:absolute;left:72px;right:72px;top:620px">
-    <div style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:24px;
-      letter-spacing:.2em;text-transform:uppercase;color:${C.blueLight}">El a&ntilde;o en cinco cifras</div>
-    <div style="width:92px;height:4px;background:${C.blue};margin:26px 0 32px"></div>
-    <h1 style="font-size:70px;line-height:1.06">El a&ntilde;o en que<br>las bodegas se arrendaron<br>antes de construirse</h1>
-    <div style="font-family:Inter,sans-serif;font-weight:300;font-size:28px;line-height:1.42;
-      color:rgba(255,255,255,.76);margin-top:28px">Con datos publicados hasta el primer semestre de 2026.</div>
+  <img src="${photo("el-barrancon", 1)}" style="position:absolute;inset:0;width:100%;height:100%;
+    object-fit:cover;object-position:50% 46%">
+  <div style="position:absolute;inset:0;background:${C.navy};opacity:.46"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(to bottom,
+    ${C.navy}f2 0%, ${C.navy}b3 24%, ${C.navy}33 44%, ${C.navy}26 54%, ${C.navy}b8 72%, ${C.navy}fa 88%)"></div>
+  <div style="position:absolute;left:72px;right:72px;top:116px">
+    <div style="font-family:Fraunces,Georgia,serif;font-weight:700;font-size:308px;
+      line-height:.84;letter-spacing:-.045em;color:#fff">2026</div>
+    <div style="display:flex;align-items:center;gap:22px;margin-top:26px">
+      <div style="width:70px;height:4px;background:${C.blue};flex:none"></div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:26px;
+        letter-spacing:.26em;text-transform:uppercase;color:#fff">Wrapped</div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:26px;
+        letter-spacing:.2em;text-transform:uppercase;color:${C.blueLight}">Mercado de bodegas</div>
+    </div>
+  </div>
+  <div style="position:absolute;left:72px;right:72px;top:800px">
+    <h1 style="font-size:74px;line-height:1.05">El a&ntilde;o en que<br>las bodegas se arrendaron<br>antes de construirse</h1>
+    <div style="font-family:Inter,sans-serif;font-weight:300;font-size:26px;line-height:1.4;
+      color:rgba(255,255,255,.7);margin-top:30px">El mercado industrial de Santiago en cinco cifras
+      &middot; con datos publicados hasta el primer semestre de 2026</div>
   </div>
   ${brandRow(true, `1 / ${TOTAL}`)}
 </div>`),
@@ -229,14 +241,24 @@ const laminas = [
   () => shell(`
 <div class="slide" style="background:radial-gradient(130% 85% at 50% 0%, #0d2444 0%, ${C.navy} 64%)">
   ${cabecera(true)}
-  <div style="position:absolute;left:72px;right:72px;top:470px">
-    <div style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:24px;
-      letter-spacing:.2em;text-transform:uppercase;color:${C.blueLight}">Portal de Bodegas</div>
-    <div style="width:92px;height:4px;background:${C.blue};margin:26px 0 32px"></div>
-    <h1 style="font-size:66px;line-height:1.08">Seguimos el mercado<br>todos los meses</h1>
-    <div style="font-family:Inter,sans-serif;font-weight:300;font-size:31px;line-height:1.44;
-      color:rgba(255,255,255,.86);margin-top:30px">Publicamos un informe del mercado industrial de la
-      Regi&oacute;n Metropolitana con sus fuentes a la vista. S&iacute;guenos para el de enero.</div>
+  ${rotulo("Lo que deja para 2027", true)}
+  <div style="position:absolute;left:72px;right:72px;top:224px">
+    <h1 style="font-size:70px;line-height:1.06">Buscar va a tomar<br>m&aacute;s tiempo que<br>negociar</h1>
+  </div>
+  <div style="position:absolute;left:72px;right:72px;top:528px">
+    <div style="border-left:4px solid ${C.blue};padding-left:32px">
+      <div style="font-family:Inter,sans-serif;font-weight:300;font-size:32px;line-height:1.44;
+        color:rgba(255,255,255,.9)">Con la clase A en 1,21% de vacancia y la mayor parte de la obra
+        nueva ya comprometida, el plazo de b&uacute;squeda dej&oacute; de ser la variable c&oacute;moda.
+        El precio se negocia; la disponibilidad, no.</div>
+    </div>
+  </div>
+  <div style="position:absolute;left:72px;right:72px;top:884px">
+    <div style="height:1px;background:rgba(255,255,255,.22);margin-bottom:30px"></div>
+    <div style="font-family:Inter,sans-serif;font-weight:300;font-size:28px;line-height:1.42;
+      color:rgba(255,255,255,.76)">Seguimos el mercado industrial de la Regi&oacute;n Metropolitana
+      y publicamos lo que encontramos, con las fuentes a la vista.
+      <b style="font-weight:500;color:#fff">S&iacute;guenos para el pr&oacute;ximo informe.</b></div>
   </div>
   ${brandRow(true, `${TOTAL} / ${TOTAL}`)}
 </div>`),

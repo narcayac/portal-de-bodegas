@@ -39,6 +39,22 @@ cifras del segundo trimestre son **pedidos**.
 Antes de armar un Wrapped nuevo, leer las guías de mercado del año y cotejar
 cifra por cifra.
 
+## No prometer una cadencia que no existe
+
+El cierre decía "seguimos el mercado todos los meses". Se publicaron informes
+de agosto, septiembre y octubre: tres, no todos. En una pieza cuyo argumento
+entero es el rigor de las cifras, una sobrepromesa en la última lámina se
+lleva puesto lo anterior.
+
+La fórmula correcta no compromete frecuencia: *"seguimos el mercado y
+publicamos lo que encontramos, con las fuentes a la vista"*. Se corrigió
+también en `../decisiones/`, que arrastraba la misma frase.
+
+La lámina de cierre pasó además de ser un CTA genérico a dejar una
+conclusión —qué significa el año para 2027—, con el seguimiento colgando de
+ahí. Una última lámina que solo pide seguir desperdicia el único momento en
+que el lector ya recorrió todo el argumento.
+
 ## El ritmo
 
 Alterna foto, blanco y navy, y no repite dos láminas iguales seguidas:

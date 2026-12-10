@@ -120,17 +120,29 @@ export function FaqSection({ title = "Preguntas frecuentes", items }) {
 }
 
 // JSON-LD generator for an FAQPage from a FAQ list
+// Política del cliente: ningún precio en datos estructurados. El valor de
+// referencia sí puede verse en la página —está aprobado para el sitio— pero
+// marcarlo en FAQPage lo convierte en dato estructurado, que es otra cosa.
+// En vez de censurar la respuesta visible (lo que crearía una discrepancia
+// entre marcado y contenido, que Google penaliza), se deja la pregunta fuera
+// del schema y visible en la página.
+const TIENE_PRECIO = /\bUF\b|\$\s?\d|\bpesos\b/i;
+
 export function faqSchema(items) {
+  const marcables = (items || []).filter(
+    (it) => !TIENE_PRECIO.test(it.a || "") && !TIENE_PRECIO.test(it.q || "")
+  );
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: items.map((f) => ({
+    mainEntity: marcables.map((it) => ({
       "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
+      name: it.q,
+      acceptedAnswer: { "@type": "Answer", text: it.a },
     })),
   };
 }
+
 
 // ── EQUIPMENT GRID ────────────────────────────────────────────────────────────
 export function EquipGrid({ title = "Equipamiento estándar en todos nuestros proyectos" }) {

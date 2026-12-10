@@ -8,7 +8,7 @@ import { pageMeta } from "../lib/seo";
 
 export const metadata = {
   ...pageMeta({
-    title: "Portal de Bodegas | Arriendo de Bodegas para Empresas",
+    title: "Arriendo de Bodegas para Empresas | Portal de Bodegas",
     description:
       "Encuentra la bodega ideal para tu empresa. Varias alternativas disponibles en el sector sur de Santiago, distintos tamaños y trato directo, sin intermediarios.",
     path: "/",

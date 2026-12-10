@@ -111,6 +111,42 @@ Verificado con build de producción y comprobado en el HTML generado.
 
 ---
 
+## Segunda tanda de cambios aplicados
+
+| Cambio | Archivo |
+|---|---|
+| **20 preguntas frecuentes, únicas por recinto**, con `FAQPage` en las cinco fichas | `lib/data.js`, `app/bodegas/[proyecto]/page.jsx` |
+| `faqSchema()` deja fuera del marcado las respuestas con precio | `components/ui.jsx` |
+| Home: la marca pasa al final del title y la intención al principio | `app/page.jsx` |
+| `/bodegas/` se declara catálogo —"5 Recintos en San Bernardo"— para no competir con la home | `app/bodegas/page.jsx` |
+| Parche de seguridad: Next.js 14.2.5 → 14.2.35 | `package.json` |
+
+Las veinte respuestas están entre 40 y 50 palabras, sin precios y sin
+prometer disponibilidad. Verificado con build de producción: `FAQPage` con
+cuatro preguntas en cada una de las cinco fichas.
+
+### Una contradicción entre documentos, sin resolver
+
+El archivo del rol `seo-specialist` dice: *"Nunca incluyas precios en titles,
+metas, FAQs, schema ni copy. Es política del cliente."*
+
+El archivo `_contexto-cliente.md`, que se declara **fuente única de verdad**,
+dice lo contrario: *"Precio de referencia PÚBLICO (aprobado por el cliente):
+desde 0,13 UF/m²/mes. Se usa en sitio, guías y anuncios."*
+
+Hoy seis guías llevan el precio en su meta description, y por lo tanto en el
+`description` del `Article`. **No lo cambié**, por dos razones: el contexto
+de cliente tiene precedencia declarada, y sacar el precio de la meta de la
+guía de precios probablemente baje el CTR justo en la consulta donde mejor
+compite.
+
+Sí apliqué el criterio estricto en un caso: las respuestas con precio quedan
+**fuera del `FAQPage`** aunque siguen visibles en la página. Un precio en
+resultado enriquecido es una obligación de exactitud que se envejece sola.
+
+**Hay que reconciliar los dos documentos.** Mientras no se haga, cada agente
+que lea el del rol va a intentar borrar precios que el cliente aprobó.
+
 ## Estrategia: tres apuestas
 
 ### A. Engordar las páginas que convierten

@@ -2,9 +2,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
 import {
-  C, F, W, HREF, SITE, PROJECTS, getProject, m2, PROJECT_SPECS, ADDRESSES, mapEmbed,
+  C, F, W, HREF, SITE, PROJECTS, getProject, m2, PROJECT_SPECS, ADDRESSES, mapEmbed, FAQ_PROYECTO,
 } from "../../../lib/data";
-import { SectionLabel, JsonLd, breadcrumbSchema } from "../../../components/ui";
+import { SectionLabel, JsonLd, breadcrumbSchema, faqSchema } from "../../../components/ui";
+import FaqAccordion from "../../../components/Faq";
 import { ProjectImage } from "../../../components/ProjectImage";
 import { ProjectGallery } from "../../../components/ProjectGallery";
 import { BtnWA } from "../../../components/Buttons";
@@ -27,6 +28,7 @@ export function generateMetadata({ params }) {
 export default function ProjectPage({ params }) {
   const project = getProject(params.proyecto);
   if (!project) notFound();
+  const faqs = FAQ_PROYECTO[project.id] || [];
 
   const idx = PROJECTS.findIndex((p) => p.id === project.id);
   const related = PROJECTS.filter((p) => p.id !== project.id).slice(0, 3);
@@ -63,6 +65,7 @@ export default function ProjectPage({ params }) {
         { name: project.name, item: `${SITE.url}/bodegas/${project.id}/` },
       ])} />
       <JsonLd data={placeSchema} />
+      {faqs.length > 0 && <JsonLd data={faqSchema(faqs)} />}
 
       {/* Breadcrumb */}
       <div style={{ padding: "12px 40px", borderBottom: `0.5px solid ${C.border}` }}>
@@ -207,6 +210,15 @@ export default function ProjectPage({ params }) {
           </div>
         </div>
       </div>
+
+      {/* Preguntas frecuentes del recinto — propias, no las generales del sitio */}
+      {faqs.length > 0 && (
+        <section style={{ padding: "8px 0 56px" }}>
+          <div style={{ ...W }}>
+            <FaqAccordion items={faqs} />
+          </div>
+        </section>
+      )}
 
       {/* Related projects */}
       <section style={{ padding: "0 40px 64px" }}>

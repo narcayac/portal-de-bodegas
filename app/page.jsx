@@ -13,8 +13,9 @@ export const metadata = {
       "Encuentra la bodega ideal para tu empresa. Varias alternativas disponibles en el sector sur de Santiago, distintos tamaños y trato directo, sin intermediarios.",
     path: "/",
   }),
-  // Absolute: the brand leads this title, so the layout template must not re-append it.
-  title: { absolute: "Portal de Bodegas | Arriendo de Bodegas para Empresas" },
+  // Absolute: el title ya trae la marca, así que la plantilla no debe re-agregarla.
+  // La intención va primero y la marca al final (regla del blueprint on-page).
+  title: { absolute: "Arriendo de Bodegas para Empresas | Portal de Bodegas" },
 };
 
 const orgSchema = {

@@ -125,6 +125,53 @@ Las veinte respuestas están entre 40 y 50 palabras, sin precios y sin
 prometer disponibilidad. Verificado con build de producción: `FAQPage` con
 cuatro preguntas en cada una de las cinco fichas.
 
+### Decisión tomada sobre "galpón": no indexar `/galpones/`
+
+**Indexar una página no afecta a Google Ads.** El Nivel de Calidad se compone
+de CTR esperado, relevancia del anuncio y experiencia en la página de
+destino; esa última mide relevancia, transparencia, velocidad y
+navegabilidad, no si la página está en el índice. Una página con `noindex` y
+una indexada, con contenido idéntico, puntúan igual. Tampoco existe
+penalización por aparecer en orgánico y pagado a la vez.
+
+Así que la decisión no depende de la campaña. Depende de la arquitectura, y
+ahí la respuesta es **mantener `/galpones/` fuera del índice**: su contenido
+se parece al de `/bodegas/` y `/bodegas/san-bernardo/`, y tres páginas
+compitiendo por la misma intención rinden menos que una sola fuerte. Además
+una landing de Ads está optimizada para convertir, no para rankear.
+
+El sinónimo ya está bien cubierto en orgánico, y se verificó: `/bodegas/` lo
+lleva en title, H1 y meta description, el FAQ general responde "¿Arriendan
+galpones industriales?", y existe una guía propia. **No hace falta tocar
+nada.**
+
+### Títulos: largo corregido
+
+Al diferenciar la home del catálogo se introdujo un title de 78 caracteres
+en `/bodegas/`, que se trunca en resultados. Corregido. Y el title real de
+la home se fija con un `absolute` en `app/page.jsx` que la primera pasada no
+tocó — la marca seguía al principio. Estado final:
+
+| Página | Title | Largo |
+|---|---|---|
+| `/` | Arriendo de Bodegas para Empresas \| Portal de Bodegas | 53 |
+| `/bodegas/` | Bodegas y Galpones en Arriendo \| Portal de Bodegas | 50 |
+| `/bodegas/san-bernardo/` | Bodegas en Arriendo en San Bernardo \| Portal de Bodegas | 55 |
+| `/guias/` | Guías para Arrendar Bodegas Industriales \| Portal de Bodegas | 61 |
+
+Los cuatro con intención al principio y marca al final, sin dos iguales.
+
+### Search Console: no es automatizable desde aquí
+
+No hay herramienta de navegador en esta sesión que el cliente pueda usar: el
+Chromium disponible corre dentro del contenedor en la nube, sin forma de que
+una persona vea la pantalla ni escriba en ella, y no hay extensión de
+navegador ni control remoto habilitados. Abrir Search Console llegaría a la
+pantalla de login y se detendría ahí.
+
+**La vía práctica es la exportación manual**: Search Console → Rendimiento →
+Exportar. Con ese archivo se puede priorizar por rendimiento real.
+
 ### Una contradicción entre documentos, sin resolver
 
 El archivo del rol `seo-specialist` dice: *"Nunca incluyas precios en titles,

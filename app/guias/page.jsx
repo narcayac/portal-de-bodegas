@@ -18,6 +18,19 @@ const fmtDate = (iso) =>
 export default function GuiasPage() {
   return (
     <>
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        name: "Gu\u00edas para arrendar bodegas industriales",
+        numberOfItems: GUIAS.length,
+        itemListOrder: "https://schema.org/ItemListUnordered",
+        itemListElement: GUIAS.map((g, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          url: `${SITE.url}/guias/${g.slug}/`,
+          name: g.title,
+        })),
+      }} />
       <JsonLd data={breadcrumbSchema([
         { name: "Inicio", item: `${SITE.url}/` },
         { name: "Guías", item: `${SITE.url}/guias/` },

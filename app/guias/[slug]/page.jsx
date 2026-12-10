@@ -96,7 +96,12 @@ export default function GuiaPage({ params }) {
   if (!g) notFound();
 
   const related = (g.related || []).map(getGuia).filter(Boolean);
-  const featuredProjects = PROJECTS.slice(0, 3);
+  // Los proyectos que se enlazan salen de la guía, no del orden del array.
+  // Con slice(0,3) las trece guías enlazaban siempre a los mismos tres, y dos
+  // de las cinco páginas de proyecto no recibían ningún enlace interno.
+  const featuredProjects = (g.proyectos?.length
+    ? g.proyectos.map((id) => PROJECTS.find((p) => p.id === id)).filter(Boolean)
+    : PROJECTS.slice(0, 3));
 
   return (
     <>
@@ -166,7 +171,7 @@ export default function GuiaPage({ params }) {
       {/* Related projects */}
       <section style={{ padding: "64px 0 0" }}>
         <div style={{ ...W }}>
-          <SectionLabel>Proyectos en San Bernardo</SectionLabel>
+          <SectionLabel>Proyectos relacionados en San Bernardo</SectionLabel>
           <div className="grid grid-cols-1 md:grid-cols-3" style={{ border: `0.5px solid ${C.border}` }}>
             {featuredProjects.map((p) => (
               <Link key={p.id} href={HREF.proyecto(p.id)} style={{ textDecoration: "none", borderRight: `0.5px solid ${C.border}`, display: "block" }}>

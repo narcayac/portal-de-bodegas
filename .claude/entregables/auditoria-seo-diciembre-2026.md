@@ -1,0 +1,171 @@
+# Auditoría SEO y plan de acción — Portal de Bodegas
+
+Diciembre 2026 · Revisión técnica, de arquitectura y de contenido sobre
+`www.portaldebodegas.cl`
+
+---
+
+## Qué se auditó, y qué no
+
+Se revisó el sitio completo desde el código en producción: rutas, metadatos,
+datos estructurados, sitemap, robots, enlazado interno, jerarquía de
+encabezados y cobertura de contenido.
+
+**No se pudo revisar el rendimiento real en búsqueda.** El conector a Search
+Console está bloqueado por vencimiento del plan de Abency, así que no hay
+datos de consultas, impresiones ni posiciones. Esto importa: sin esos datos
+la priorización se basa en estructura y oportunidad, no en lo que ya está
+funcionando. **Reactivar ese acceso debería ser el paso cero.**
+
+Ningún volumen de búsqueda de este documento está verificado. Donde se
+nombra una oportunidad de keyword, requiere validación en Keyword Planner
+antes de construir nada.
+
+---
+
+## Lo que está bien
+
+No hay que tocarlo, y conviene decirlo porque es la base sobre la que se
+construye el resto.
+
+- **Metadatos completos en las once rutas**, con canonical autorreferencial
+  vía `pageMeta()`. Sin canonical cruzados ni accidentes de noindex.
+- **Datos estructurados sólidos**: la home emite
+  `Organization + LocalBusiness + RealEstateAgent` con dirección, geo y
+  punto de contacto; las guías emiten `Article + FAQPage + BreadcrumbList`;
+  las fichas de proyecto emiten `Place + Organization + BreadcrumbList`.
+- **Sitemap limpio.** Excluye correctamente `/gracias/`,
+  `/politica-de-privacidad/` y `/galpones/`, y no anida índices.
+- **Trece guías publicadas**, todas con guías relacionadas enlazadas.
+- **Cobertura del sinónimo "galpón"**, que en Chile es la mitad de la
+  demanda real, en title de `/bodegas/` y en guía propia.
+- **Sin precios en títulos, metas ni schema**, conforme a la política del
+  cliente.
+
+---
+
+## Hallazgos, por impacto
+
+### 1. Las cinco páginas de proyecto no tienen preguntas frecuentes
+
+Es el hallazgo más importante. Las guías tienen FAQ con datos estructurados;
+las fichas de proyecto, que son las páginas donde se convierte, no tienen ni
+contenido de FAQ ni `FAQPage`.
+
+Significa que las cinco páginas comercialmente más valiosas del sitio están
+fuera de toda opción de resultado enriquecido, y que entran delgadas a
+competir contra fichas de portales inmobiliarios que sí los tienen.
+
+**Es la mayor oportunidad desatendida del sitio.**
+
+### 2. El módulo de proyectos de las guías era estático *(corregido hoy)*
+
+Las trece guías enlazaban siempre a los mismos tres proyectos, en el mismo
+orden, sin relación con el tema de cada guía.
+
+El pie de página ya enlazaba a los cinco en todo el sitio, así que no era un
+problema de cobertura sino de **relevancia**: un enlace contextual dentro
+del contenido pesa más que uno de plantilla, y el que había no respondía al
+tema. Ahora la guía de terreno de acopio enlaza a Bosque Catemito —el único
+recinto con acopio—, la de comparación con self-storage enlaza a Alto Las
+Acacias —el tramo de 180 m² que compite con ese formato— y así.
+
+### 3. Los hubs no declaraban ser colecciones *(corregido hoy)*
+
+`/bodegas/` y `/guias/` no emitían `ItemList`. Un hub sin ese dato le pide a
+Google que deduzca lo que podría estar declarado.
+
+### 4. "Galpón" no tiene página indexable propia
+
+`/galpones/` existe pero es `noindex` por ser landing de Google Ads. El
+sinónimo se cubre hoy en el title de `/bodegas/` y en una guía.
+
+Es una decisión consciente, pero conviene revisarla: en Chile "galpón en
+arriendo" es lenguaje de demanda, no de oferta, y hoy compite con la mano
+atada.
+
+### 5. Solapamiento entre la home y `/bodegas/`
+
+Ambas apuntan a la misma intención —arriendo de bodegas para empresas— con
+titles muy parecidos. No es canibalización grave porque la home tiene señales
+de marca que la categoría no tiene, pero conviene diferenciarlas
+explícitamente: la home como marca y propuesta, `/bodegas/` como catálogo.
+
+### 6. Aviso de seguridad en la dependencia
+
+El instalador reporta que `next@14.2.5` tiene una vulnerabilidad conocida y
+recomienda actualizar. No es SEO, pero es del mismo entregable técnico y
+conviene atenderlo.
+
+---
+
+## Lo que se aplicó hoy
+
+| Cambio | Archivo |
+|---|---|
+| Enlaces a proyecto contextuales por guía, con los cinco recintos cubiertos | `lib/guias.js`, `app/guias/[slug]/page.jsx` |
+| `ItemList` en el hub de bodegas, con los cinco proyectos | `app/bodegas/page.jsx` |
+| `ItemList` en el hub de guías, con las trece | `app/guias/page.jsx` |
+
+Verificado con build de producción y comprobado en el HTML generado.
+
+---
+
+## Estrategia: tres apuestas
+
+### A. Engordar las páginas que convierten
+
+Hoy el contenido vive en las guías y la conversión en las fichas de
+proyecto, pero las fichas son delgadas. La apuesta es convertirlas en
+páginas de aterrizaje completas: preguntas frecuentes propias, contenido
+único por recinto y datos estructurados a la altura.
+
+No es escribir más por escribir: es que la página que recibe la intención
+transaccional pueda sostenerla.
+
+### B. Long tail geográfica y por superficie
+
+La Fase 2 ya definida —`/zona-sur/` y páginas por tramo de m²— sigue siendo
+correcta. En este mercado el volumen es bajo y la conversión está en la cola
+larga: quien busca "bodega 500 m² San Bernardo" está mucho más cerca de
+arrendar que quien busca "bodegas industriales".
+
+Antes de construirlas hay que validar volúmenes en Keyword Planner y
+asegurar que cada una pueda sostener contenido único. Una página por tramo
+que repita la misma plantilla con otro número es una página que no debería
+existir.
+
+### C. Explotar el activo que nadie más tiene
+
+Los informes de mercado son el único contenido del sitio que **nadie más en
+el rubro publica**. Es lo que puede ganar enlaces de prensa especializada y
+autoridad de dominio, que es lo que falta para competir con los portales.
+
+El balance anual que ya está preparado es la pieza natural para empujar
+esto.
+
+---
+
+## Backlog priorizado
+
+| # | Táctica | Impacto | Esfuerzo | Depende de |
+|---|---|---|---|---|
+| 0 | Reactivar Search Console vía Abency o acceso directo | Alto | Bajo | Decisión comercial |
+| 1 | FAQ propias en las cinco fichas de proyecto, con `FAQPage` | Alto | Medio | Aprobación de copy |
+| 2 | Publicar la guía de balance 2026 y enlazarla desde las tres mensuales | Alto | Medio | Verificar cifras |
+| 3 | Contenido único por recinto en cada ficha, más allá del párrafo actual | Alto | Alto | Copy |
+| 4 | Decidir qué hacer con "galpón" indexable | Medio | Bajo | Decisión |
+| 5 | Diferenciar title y H1 de home contra `/bodegas/` | Medio | Bajo | — |
+| 6 | Validar volúmenes y construir `/zona-sur/` | Medio | Alto | Keyword Planner |
+| 7 | Páginas por tramo de m² | Medio | Alto | Validación previa |
+| 8 | Actualizar Next.js por el aviso de seguridad | — | Bajo | — |
+
+---
+
+## Lo que necesita decisión antes de seguir
+
+1. **Acceso a Search Console.** Sin eso se prioriza a ciegas.
+2. **"Galpón" indexable:** ¿se libera `/galpones/` del noindex y se separa la
+   landing de Ads, o se mantiene la cobertura actual vía `/bodegas/` y guía?
+3. **FAQ de proyecto:** hacen falta cuatro o cinco preguntas únicas por
+   recinto. Repetir las mismas en los cinco sería peor que no tenerlas.

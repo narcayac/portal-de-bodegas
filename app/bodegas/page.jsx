@@ -16,6 +16,21 @@ export const metadata = pageMeta({
 export default function BodegasHub() {
   return (
     <>
+      {/* ItemList: le dice a Google que esto es una colección de cinco fichas,
+          no una página suelta. Sin precio, por política del cliente. */}
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        name: "Bodegas y galpones en arriendo en San Bernardo",
+        numberOfItems: PROJECTS.length,
+        itemListOrder: "https://schema.org/ItemListUnordered",
+        itemListElement: PROJECTS.map((p, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          url: `${SITE.url}${HREF.proyecto(p.id)}`,
+          name: p.name,
+        })),
+      }} />
       <JsonLd data={breadcrumbSchema([
         { name: "Inicio", item: `${SITE.url}/` },
         { name: "Bodegas", item: `${SITE.url}/bodegas/` },

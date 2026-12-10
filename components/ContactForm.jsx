@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Check } from "lucide-react";
 import { C, F, HREF, METRAJES, PROJECTS } from "../lib/data";
+import { contactSource } from "../lib/source";
 
 const REQUIRED = ["nombre", "empresa", "telefono", "correo", "metraje"];
 
@@ -89,14 +90,17 @@ export default function ContactForm() {
     if (!key) { setSent(true); return; }
 
     setSending(true);
+    // "ads" or "web": shown in the email subject so leads can be told apart.
+    const origen = contactSource();
     try {
       const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           access_key: key,
-          subject: `Nueva consulta de ${form.empresa || form.nombre} — Portal de Bodegas`,
+          subject: `Nueva consulta de ${form.empresa || form.nombre} — Portal de Bodegas (${origen})`,
           from_name: "Portal de Bodegas",
+          Origen: origen,
           Nombre: form.nombre,
           Empresa: form.empresa,
           Teléfono: form.telefono,

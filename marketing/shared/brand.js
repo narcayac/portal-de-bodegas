@@ -27,9 +27,9 @@ const FONTS = fs.readFileSync(path.join(__dirname, "fonts.css"), "utf8");
 
 const C = {
   navy: "#011943",
-  blue: "#0685de",
+  blue: "#067acc",
   blueLight: "#89c7f6",
-  slate: "#6c7b92",
+  slate: "#69778e",
   border: "#e2e8f0",
   wa: "#25D366",
 };

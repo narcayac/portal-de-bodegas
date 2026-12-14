@@ -36,12 +36,12 @@ const COLORES = [
     ["navyMid", "#0d2444", "Punto claro del degradado radial"],
   ]],
   ["Acento", [
-    ["blue", "#0685de", "Reglas, botones, el &laquo;de&raquo; del logotipo"],
+    ["blue", "#067acc", "Reglas, botones, el &laquo;de&raquo; del logotipo"],
     ["blueDark", "#035caa", "Estado hover del acento"],
     ["blueLight", "#89c7f6", "R&oacute;tulos e &iacute;conos sobre oscuro"],
   ]],
   ["Neutros", [
-    ["slate", "#6c7b92", "Texto secundario sobre blanco"],
+    ["slate", "#69778e", "Texto secundario sobre blanco"],
     ["slateLight", "#adb2c0", "Texto terciario, deshabilitado"],
     ["border", "#e2e8f0", "Bordes y separadores"],
     ["bgAlt", "#f8f9fb", "Fondo de secciones alternadas"],
@@ -122,7 +122,7 @@ const portada = () => `
     </div>
   </div>
   <div style="position:absolute;right:104px;top:290px;display:flex;gap:26px">
-    ${["#0685de", "#89c7f6", "#6c7b92", "#e2e8f0"].map(
+    ${["#067acc", "#89c7f6", "#69778e", "#e2e8f0"].map(
       (hex) => `<div style="width:92px;height:420px;background:${hex}"></div>`
     ).join("")}
   </div>

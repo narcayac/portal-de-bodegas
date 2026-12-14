@@ -16,6 +16,7 @@ export function generateMetadata({ params }) {
   if (!g) return {};
   return pageMeta({
     title: g.metaTitle,
+    titleAbsolute: g.metaTitleSinMarca === true,
     description: g.metaDescription,
     path: `/guias/${g.slug}/`,
   });

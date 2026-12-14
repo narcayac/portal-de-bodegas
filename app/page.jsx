@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { C, F, W, HREF, SITE, PROJECTS, m2, FAQ_GENERAL, WHY_US } from "../lib/data";
 import { SectionLabel, JsonLd, faqSchema } from "../components/ui";
 import { ProjectImage } from "../components/ProjectImage";
@@ -96,13 +97,13 @@ export default function HomePage() {
             position: "relative", borderRadius: 16, overflow: "hidden", minHeight: 440,
             backgroundColor: "#e4e9f2",
           }}>
-            <img
+            <Image
               src="/photos/home/hero.webp"
               alt="Bodegas industriales en arriendo en San Bernardo"
-              width="1200"
-              height="900"
-              fetchPriority="high"
-              style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+              fill
+              priority
+              sizes="(max-width: 980px) 100vw, 50vw"
+              style={{ objectFit: "cover", display: "block" }}
             />
             <div style={{ position: "absolute", top: 18, left: 18, display: "inline-flex", alignItems: "center", gap: 7, backgroundColor: "white", padding: "7px 13px", borderRadius: 999, boxShadow: "0 2px 10px rgba(1,25,67,0.12)" }}>
               <span style={{ width: 7, height: 7, borderRadius: "50%", backgroundColor: "#16a34a", display: "inline-block" }} />

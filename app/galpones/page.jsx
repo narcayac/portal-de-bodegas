@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { C, F, W, HREF, SITE, PROJECTS, m2 } from "../../lib/data";
 import { getGuia } from "../../lib/guias";
 import { SectionLabel, JsonLd, breadcrumbSchema, EquipGrid } from "../../components/ui";
@@ -66,10 +67,13 @@ export default function GalponesPage() {
             </div>
           </div>
           <div style={{ position: "relative", minHeight: 340, borderRadius: 6, overflow: "hidden" }}>
-            <img
+            <Image
               src="/photos/home/hero.webp"
               alt="Vista aérea de galpones industriales en San Bernardo"
-              style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
+              fill
+              priority
+              sizes="(max-width: 980px) 100vw, 50vw"
+              style={{ objectFit: "cover" }}
             />
           </div>
         </div>

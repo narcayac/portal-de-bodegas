@@ -6,16 +6,46 @@ import FaqAccordion from "../../components/Faq";
 import { BtnWA } from "../../components/Buttons";
 import { pageMeta } from "../../lib/seo";
 
+// Esta página es el catálogo: ordena los cinco recintos por TAMAÑO y USO.
+// La página de /bodegas/san-bernardo/ responde la intención geográfica
+// ("bodegas san bernardo"). Separarlas evita que compitan entre sí por la
+// misma consulta, que es lo que venía pasando según Search Console.
 export const metadata = pageMeta({
-  title: "Bodegas y Galpones en Arriendo para Empresas",
+  title: "Bodegas Industriales para Empresas",
   description:
-    "Conoce nuestras bodegas y galpones en arriendo en San Bernardo: distintos tamaños, trato directo y respuesta rápida. Encuentra el espacio ideal para tu empresa.",
+    "Cinco recintos de bodegas industriales en arriendo, de 180 a 14.000 m². Elige por el tamaño de tu operación: pyme, empresa en crecimiento, nave única o centro de distribución.",
   path: "/bodegas/",
 });
+
+// Guía de elección por metraje. Es el contenido propio de esta página: ninguna
+// otra del sitio ordena los recintos por tamaño de operación.
+const POR_TAMANO = [
+  ["180 – 720 m²", "alto-las-acacias", "Alto Las Acacias", "Primera bodega industrial formal. Pymes y e-commerce que salen de una casa o un subarriendo."],
+  ["450 – 1.900 m²", "inversiones-duramet", "Duramet", "El rango más ancho en un solo recinto: consolidar hoy y crecer por tramos sin mudarse."],
+  ["623 – 1.266 m²", "el-barrancon", "El Barrancón", "Vías extra anchas y patios dimensionados para camión grande, con salidas todos los días."],
+  ["1.551 m² · nave única", "acacias-seis", "Acacias Seis", "Planta libre sin divisiones, para racks largos, líneas de picking o manufactura liviana."],
+  ["360 – 14.000 m² · modular", "bosque-catemito", "Bosque Catemito", "Módulos combinables y terreno para construir hasta 30.000 m² a medida."],
+  ["2.000 – 40.000 m² · a cielo abierto", "bosque-catemito", "Bosque Catemito", "Terreno de acopio nivelado y compactado, para contenedores, maquinaria, áridos o madera."],
+];
 
 export default function BodegasHub() {
   return (
     <>
+      {/* ItemList: le dice a Google que esto es una colección de cinco fichas,
+          no una página suelta. Sin precio, por política del cliente. */}
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        name: "Bodegas y galpones en arriendo en San Bernardo",
+        numberOfItems: PROJECTS.length,
+        itemListOrder: "https://schema.org/ItemListUnordered",
+        itemListElement: PROJECTS.map((p, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          url: `${SITE.url}${HREF.proyecto(p.id)}`,
+          name: p.name,
+        })),
+      }} />
       <JsonLd data={breadcrumbSchema([
         { name: "Inicio", item: `${SITE.url}/` },
         { name: "Bodegas", item: `${SITE.url}/bodegas/` },
@@ -30,10 +60,10 @@ export default function BodegasHub() {
             <span style={{ fontFamily: F.body, fontSize: 12, color: C.navy, fontWeight: 500 }}>Bodegas</span>
           </div>
           <h1 style={{ fontFamily: F.display, fontWeight: 800, fontSize: "clamp(34px,4.4vw,54px)", color: C.navy, letterSpacing: "-0.025em", margin: "0 0 16px", lineHeight: 1.05, maxWidth: 720 }}>
-            Bodegas y Galpones en Arriendo para Empresas
+            Bodegas industriales en arriendo, por tamaño de operación
           </h1>
-          <p style={{ fontFamily: F.body, fontSize: 16, color: C.slate, maxWidth: 600, lineHeight: 1.7, margin: 0 }}>
-            Cinco proyectos de <Link href={HREF.sanBernardo} style={{ color: C.blue, textDecoration: "underline" }}>bodegas en arriendo en San Bernardo</Link>, con espacios desde 180 m² hasta grandes superficies de 14.000 m². Elige el que mejor se adapte a tu operación y conversemos directo.
+          <p style={{ fontFamily: F.body, fontSize: 16, color: C.slate, maxWidth: 620, lineHeight: 1.7, margin: 0 }}>
+            Cinco recintos, de 180 a 14.000 m², más terreno de acopio a cielo abierto. La pregunta útil no es cuál es el mejor, sino cuál calza con el tamaño y el ritmo de tu operación. Todos están en <Link href={HREF.sanBernardo} style={{ color: C.blue, textDecoration: "underline" }}>San Bernardo</Link>, con trato directo y sin comisión de corretaje.
           </p>
           <div style={{ marginTop: 30, display: "flex", alignItems: "center", gap: 24, flexWrap: "wrap" }}>
             <BtnWA msg="Hola, quiero información sobre las bodegas disponibles">Cotiza por WhatsApp</BtnWA>
@@ -45,10 +75,46 @@ export default function BodegasHub() {
         </div>
       </div>
 
-      {/* All projects grid */}
+      {/* Elegir por metraje — contenido propio de esta página */}
       <section style={{ padding: "56px 0 0" }}>
         <div style={{ ...W }}>
-          <SectionLabel>Nuestros proyectos</SectionLabel>
+          <SectionLabel>Elige por el tamaño que necesitas</SectionLabel>
+          <h2 style={{ fontFamily: F.head, fontWeight: 600, fontSize: 26, color: C.navy, margin: "0 0 10px", letterSpacing: "-0.015em", maxWidth: 680 }}>
+            Qué recinto corresponde a cada metraje
+          </h2>
+          <p style={{ fontFamily: F.body, fontSize: 15, color: C.slate, lineHeight: 1.7, margin: "0 0 28px", maxWidth: 620 }}>
+            Si todavía no sabes cuántos metros necesitas, parte por la{" "}
+            <Link href="/guias/cuantos-metros-cuadrados-necesita-tu-bodega/" style={{ color: C.blue, textDecoration: "underline" }}>
+              guía de cálculo de superficie
+            </Link>. Si ya lo sabes, esta tabla te lleva directo.
+          </p>
+          <div style={{ borderTop: `1px solid ${C.navy}`, marginBottom: 64 }}>
+            {POR_TAMANO.map(([rango, id, nombre, para], i) => (
+              <Link
+                key={i}
+                href={HREF.proyecto(id)}
+                className="tamano-fila"
+                style={{
+                  display: "grid", gridTemplateColumns: "230px 1fr auto", gap: 20, alignItems: "baseline",
+                  padding: "18px 0", borderBottom: `0.5px solid ${C.border}`, textDecoration: "none",
+                }}
+              >
+                <span style={{ fontFamily: F.head, fontWeight: 700, fontSize: 17, color: C.blue, lineHeight: 1.3 }}>{rango}</span>
+                <span>
+                  <span style={{ fontFamily: F.head, fontWeight: 600, fontSize: 15, color: C.navy, display: "block", marginBottom: 3 }}>{nombre}</span>
+                  <span style={{ fontFamily: F.body, fontSize: 14, color: C.slate, lineHeight: 1.55 }}>{para}</span>
+                </span>
+                <span style={{ fontFamily: F.body, fontSize: 12, color: C.navy, whiteSpace: "nowrap" }}>Ver →</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* All projects grid */}
+      <section>
+        <div style={{ ...W }}>
+          <SectionLabel>Los cinco recintos</SectionLabel>
           <div className="grid grid-cols-1 md:grid-cols-2" style={{ border: `0.5px solid ${C.border}`, marginBottom: 64 }}>
             {PROJECTS.map((p, i) => (
               <Link key={p.id} href={HREF.proyecto(p.id)} style={{ textDecoration: "none", borderRight: i % 2 === 0 ? `0.5px solid ${C.border}` : "none", borderBottom: `0.5px solid ${C.border}`, display: "block" }}>

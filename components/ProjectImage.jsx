@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { F } from "../lib/data";
 import { Img } from "./ui";
 
@@ -19,12 +20,13 @@ export function ProjectImage({ projectId, height = 240, alt = "", status = "Disp
 
   return (
     <div style={{ height, position: "relative", overflow: "hidden" }}>
-      <img
+      <Image
         src={`/photos/${projectId}/foto-01.webp`}
         alt={alt}
-        loading="lazy"
+        fill
+        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 380px"
         onError={() => setErr(true)}
-        style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+        style={{ objectFit: "cover", display: "block" }}
       />
       {showStatus && (
         <div style={{ position: "absolute", top: 12, left: 12, display: "inline-flex", alignItems: "center", gap: 6, backgroundColor: "rgba(255,255,255,0.92)", padding: "4px 9px", borderRadius: 3 }}>

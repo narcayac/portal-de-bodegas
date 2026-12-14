@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { C, F } from "../lib/data";
 
 /**
@@ -24,13 +25,17 @@ export function ProjectGallery({ projectId, alt = "", count = 3 }) {
             scrollSnapAlign: "start",
             display: broken[n] ? "none" : "block",
             backgroundColor: "#e4e9f2",
+            position: "relative",
+            height: 420,
           }}>
-            <img
+            <Image
               src={`/photos/${projectId}/foto-0${n}.webp`}
               alt={`${alt} — foto ${n}`}
-              loading="lazy"
+              fill
+              priority={n === 1}
+              sizes="(max-width: 860px) 88vw, 760px"
               onError={() => setBroken((b) => ({ ...b, [n]: true }))}
-              style={{ width: "100%", height: 420, objectFit: "cover", display: "block" }}
+              style={{ objectFit: "cover", display: "block" }}
             />
           </div>
         ))}

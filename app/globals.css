@@ -63,6 +63,11 @@ button, select, textarea, input {
     min-height: 280px !important;
   }
   .pdp-grid,
+  .perfil-grid,
+  .tamano-fila {
+    grid-template-columns: 1fr !important;
+    gap: 6px !important;
+  }
   .contact-grid {
     grid-template-columns: 1fr !important;
   }

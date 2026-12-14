@@ -61,7 +61,7 @@ export default function Navbar() {
     }}>
       <div style={{ ...W, display: "flex", alignItems: "center", height: 64, gap: 10 }}>
         {/* Logo */}
-        <Link href={HREF.home} onClick={() => setDropOpen(false)} style={{ flexShrink: 0, textDecoration: "none" }}>
+        <Link href={HREF.home} onClick={() => setDropOpen(false)} aria-label="Portal de Bodegas — ir al inicio" style={{ flexShrink: 0, textDecoration: "none" }}>
           <LogoMark light={light} />
         </Link>
 

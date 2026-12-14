@@ -2,9 +2,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
 import {
-  C, F, W, HREF, SITE, PROJECTS, getProject, m2, PROJECT_SPECS, ADDRESSES, mapEmbed,
+  C, F, W, HREF, SITE, PROJECTS, getProject, m2, PROJECT_SPECS, ADDRESSES, mapEmbed, FAQ_PROYECTO,
+  PERFIL_PROYECTO, SPECS_PROYECTO,
 } from "../../../lib/data";
-import { SectionLabel, JsonLd, breadcrumbSchema } from "../../../components/ui";
+import { SectionLabel, JsonLd, breadcrumbSchema, faqSchema } from "../../../components/ui";
+import FaqAccordion from "../../../components/Faq";
 import { ProjectImage } from "../../../components/ProjectImage";
 import { ProjectGallery } from "../../../components/ProjectGallery";
 import { BtnWA } from "../../../components/Buttons";
@@ -27,6 +29,9 @@ export function generateMetadata({ params }) {
 export default function ProjectPage({ params }) {
   const project = getProject(params.proyecto);
   if (!project) notFound();
+  const faqs = FAQ_PROYECTO[project.id] || [];
+  const perfil = PERFIL_PROYECTO[project.id];
+  const specsPropias = SPECS_PROYECTO[project.id] || [];
 
   const idx = PROJECTS.findIndex((p) => p.id === project.id);
   const related = PROJECTS.filter((p) => p.id !== project.id).slice(0, 3);
@@ -63,6 +68,7 @@ export default function ProjectPage({ params }) {
         { name: project.name, item: `${SITE.url}/bodegas/${project.id}/` },
       ])} />
       <JsonLd data={placeSchema} />
+      {faqs.length > 0 && <JsonLd data={faqSchema(faqs)} />}
 
       {/* Breadcrumb */}
       <div style={{ padding: "12px 40px", borderBottom: `0.5px solid ${C.border}` }}>
@@ -111,10 +117,54 @@ export default function ProjectPage({ params }) {
               {project.about}
             </p>
           )}
+
+          {perfil && (
+            <section style={{ margin: "0 0 44px", maxWidth: 680 }}>
+              <h2 style={{ fontFamily: F.head, fontWeight: 600, fontSize: 24, color: C.navy, margin: "0 0 6px", letterSpacing: "-0.01em" }}>
+                Para qué operación sirve {project.name}
+              </h2>
+              <p style={{ fontFamily: F.head, fontWeight: 600, fontSize: 16, color: C.blue, lineHeight: 1.5, margin: "0 0 20px" }}>
+                {perfil.resumen}
+              </p>
+              {perfil.parrafos.map((t, i) => (
+                <p key={i} style={{ fontFamily: F.body, fontSize: 15, color: C.slate, lineHeight: 1.75, margin: "0 0 16px" }}>{t}</p>
+              ))}
+
+              <div className="perfil-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24, marginTop: 28 }}>
+                <div style={{ borderTop: `2px solid ${C.navy}`, paddingTop: 14 }}>
+                  <h3 style={{ fontFamily: F.body, fontSize: 12, color: C.navy, textTransform: "uppercase", letterSpacing: "0.07em", fontWeight: 600, margin: "0 0 12px" }}>
+                    Encaja bien si
+                  </h3>
+                  <ul style={{ margin: 0, padding: 0, listStyle: "none" }}>
+                    {perfil.encaja.map((t, i) => (
+                      <li key={i} style={{ display: "flex", gap: 9, marginBottom: 10 }}>
+                        <span style={{ color: C.blue, fontSize: 14, lineHeight: 1.5, flexShrink: 0 }} aria-hidden="true">—</span>
+                        <span style={{ fontFamily: F.body, fontSize: 14, color: C.slate, lineHeight: 1.55 }}>{t}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div style={{ borderTop: `2px solid ${C.border}`, paddingTop: 14 }}>
+                  <h3 style={{ fontFamily: F.body, fontSize: 12, color: C.slate, textTransform: "uppercase", letterSpacing: "0.07em", fontWeight: 600, margin: "0 0 12px" }}>
+                    Conviene conversarlo antes si
+                  </h3>
+                  <ul style={{ margin: 0, padding: 0, listStyle: "none" }}>
+                    {perfil.conversar.map((t, i) => (
+                      <li key={i} style={{ display: "flex", gap: 9, marginBottom: 10 }}>
+                        <span style={{ color: C.slateLight, fontSize: 14, lineHeight: 1.5, flexShrink: 0 }} aria-hidden="true">—</span>
+                        <span style={{ fontFamily: F.body, fontSize: 14, color: C.slate, lineHeight: 1.55 }}>{t}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </section>
+          )}
+
           <h2 style={{ fontFamily: F.head, fontWeight: 600, fontSize: 24, color: C.navy, margin: "0 0 4px", letterSpacing: "-0.01em" }}>Equipamiento del proyecto</h2>
           <div style={{ fontFamily: F.body, fontSize: 13, color: C.slate, marginBottom: 24 }}>Ficha técnica y superficie disponible.</div>
 
-          {PROJECT_SPECS.map(([key, val]) => (
+          {[...PROJECT_SPECS, ...specsPropias].map(([key, val]) => (
             <div key={key} style={{ display: "grid", gridTemplateColumns: "160px 1fr", padding: "13px 0", borderBottom: `0.5px solid ${C.border}` }}>
               <span style={{ fontFamily: F.body, fontSize: 12, color: C.slate, textTransform: "uppercase", letterSpacing: "0.07em", paddingTop: 1 }}>{key}</span>
               <span style={{ fontFamily: F.body, fontSize: 14, color: C.navy, fontWeight: 500 }}>{val}</span>
@@ -207,6 +257,15 @@ export default function ProjectPage({ params }) {
           </div>
         </div>
       </div>
+
+      {/* Preguntas frecuentes del recinto — propias, no las generales del sitio */}
+      {faqs.length > 0 && (
+        <section style={{ padding: "8px 0 56px" }}>
+          <div style={{ ...W }}>
+            <FaqAccordion items={faqs} />
+          </div>
+        </section>
+      )}
 
       {/* Related projects */}
       <section style={{ padding: "0 40px 64px" }}>

@@ -7,11 +7,9 @@
 const { chromium } = require("playwright");
 const fs = require("fs");
 const path = require("path");
-const { C, shell, brandRow, whatsappButton, photo } = require("../shared/brand.js");
+const { C, shell, brandRow, whatsappButton, photo , chromePath } = require("../shared/brand.js");
 
-const CHROME =
-  process.env.CHROME_PATH ||
-  "/opt/pw-browsers/chromium-1194/chrome-linux/chrome";
+const CHROME = chromePath();
 
 const navy = C.navy;
 const W = "#fff";
@@ -35,6 +33,9 @@ const D = {
   expandir: `
     <path d="M30 18 L42 6 M42 6 H33 M42 6 V15" stroke="${W}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M18 30 L6 42 M6 42 H15 M6 42 V33" stroke="${W}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+  galpon: `
+    <path d="M6 22 L24 8 L42 22 V40 H6 Z" stroke="${W}" stroke-width="2.5" stroke-linejoin="round"/>
+    <rect x="19" y="27" width="10" height="13" fill="${W}"/>`,
   terreno: `
     <rect x="4" y="13" width="40" height="25" stroke="${W}" stroke-width="2.5"/>
     <rect x="9" y="18" width="13" height="15" fill="${W}"/>
@@ -77,7 +78,7 @@ const numberBadge = (n) => `
 
 // Portada editorial compartida: foto a sangre con el bloque de título
 // montado encima (capas, no zonas). Es la fórmula elegida para la serie.
-const coverSlide = ({ src, pos, kicker, titleSize, title, tagline, taglineTop }) => shell(`
+const coverSlide = ({ src, pos, kicker, titleSize, title, tagline, taglineTop, counter = "1 / 6" }) => shell(`
 <div class="slide" style="background:#fff">
   <img src="${src}"
     style="position:absolute;left:0;top:0;width:1080px;height:660px;object-fit:cover;object-position:${pos}">
@@ -97,12 +98,12 @@ const coverSlide = ({ src, pos, kicker, titleSize, title, tagline, taglineTop })
       ${tagline}
     </div>
   </div>
-  ${brandRow(false, "1 / 6")}
+  ${brandRow(false, counter)}
 </div>`);
 
 // Cierre compartido: navy + CTA. Sin teléfono ni URL — el botón de
 // WhatsApp es la única acción, igual que en ../versus/.
-const ctaSlide = ({ eyebrow, title, sub }) => shell(`
+const ctaSlide = ({ eyebrow, title, sub, counter = "6 / 6" }) => shell(`
 <div class="slide">
   <div style="position:absolute;inset:0;background:
     radial-gradient(120% 80% at 50% 0%, #0d2444 0%, ${navy} 62%)"></div>
@@ -113,7 +114,7 @@ const ctaSlide = ({ eyebrow, title, sub }) => shell(`
     <div class="sub" style="margin-top:30px">${sub}</div>
     ${whatsappButton("Cotiza por WhatsApp")}
   </div>
-  ${brandRow(true, "6 / 6")}
+  ${brandRow(true, counter)}
 </div>`);
 
 // ══════════════════════════════════════════════════════════════════════
@@ -489,8 +490,170 @@ function postPoloSur() {
 }
 
 
+
+// ══════════════════════════════════════════════════════════════════════
+// Post — Cierre de año: el plazo real para instalarse
+// Post de coyuntura. El gancho no es un evento comercial —la versión
+// anterior contaba los días para Black Friday y le hablaba a retail, no
+// a bodegas industriales— sino el calendario chileno, que aprieta igual
+// a una constructora, a un transportista y a un distribuidor.
+// Los días hábiles se calculan desde PUBLICACION y no desde new Date():
+// si el post se atrasa, se mueve la constante y se vuelve a renderizar.
+// Datos de mercado: informe de octubre en lib/guias.js.
+// ══════════════════════════════════════════════════════════════════════
+function postCierreDeAno() {
+  const NAME = "Cierre de a&ntilde;o";
+  const N = 5;
+
+  const PUBLICACION = "2026-11-05";
+  const CORTE = "2026-12-18";
+  const FERIADOS = ["2026-12-08"]; // Inmaculada Concepción
+
+  // El corte es el último viernes en que todavía se mueve gente, no el
+  // 31 de diciembre: hasta fin de mes quedan más hábiles, pero ya no
+  // sirven para instalar una operación.
+  const diasHabiles = (desde, hasta) => {
+    let n = 0;
+    const d = new Date(`${desde}T12:00:00Z`);
+    const fin = new Date(`${hasta}T12:00:00Z`);
+    while (d <= fin) {
+      const dow = d.getUTCDay();
+      if (dow !== 0 && dow !== 6 && !FERIADOS.includes(d.toISOString().slice(0, 10))) n++;
+      d.setUTCDate(d.getUTCDate() + 1);
+    }
+    return n;
+  };
+  const HABILES = diasHabiles(PUBLICACION, CORTE);
+
+  const slideCover = () =>
+    coverSlide({
+      src: photo("acacias-seis", 1),
+      pos: "50% 45%",
+      kicker: "Cierre de a&ntilde;o",
+      titleSize: 80,
+      title: `Quedan ${HABILES}<br>d&iacute;as h&aacute;biles`,
+      tagline:
+        "Hasta el viernes 18 de diciembre, que es cuando<br>se acaba el a&ntilde;o para instalar una operaci&oacute;n nueva.",
+      taglineTop: 960,
+      counter: `1 / ${N}`,
+    });
+
+  // 2 — El calendario. Círculos con el número adentro, sin ícono: no hay
+  // ícono honesto para "febrero se detiene".
+  const numeroCirculo = (n) => `
+<div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:46px;color:#fff;
+  letter-spacing:-.02em">${n}</div>`;
+
+  const CX = 128;
+  const CY = [500, 730, 960];
+
+  const razon = (n, title, desc, y) => `
+<div style="position:absolute;left:${CX - 58}px;top:${y - 58}px">
+  ${circle(116, navy, numeroCirculo(n))}
+</div>
+<div style="position:absolute;left:${CX + 90}px;top:${y - 66}px;width:780px">
+  <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:33px;color:${navy};
+    letter-spacing:-.01em">${title}</div>
+  <div style="font-family:Inter,sans-serif;font-weight:400;font-size:29px;color:${C.slate};line-height:1.4;
+    margin-top:12px">${desc}</div>
+</div>`;
+
+  const slideCalendario = () => shell(`
+<div class="slide" style="background:#fff">
+  ${header("El calendario", NAME)}
+  <div style="position:absolute;left:72px;right:72px;top:180px">
+    <h1 style="color:${navy};font-size:50px;line-height:1.18">Diciembre no son<br>cuatro semanas</h1>
+  </div>
+  <div style="position:absolute;left:${CX - 1.5}px;top:${CY[0] + 58}px;width:3px;height:${CY[2] - CY[0] - 116}px;
+    background:${C.border}"></div>
+  ${razon(1, "Diciembre se corta solo", "Feriado el 8, y desde la tercera semana el pa&iacute;s entra en modo fiestas.", CY[0])}
+  ${razon(2, "Enero arranca lento, febrero se detiene", "Personal de vacaciones, contratistas de habilitaci&oacute;n parados, municipalidades a media m&aacute;quina.", CY[1])}
+  ${razon(3, "Marzo es el siguiente punto de partida", "Lo que no qued&oacute; listo antes del 18 de diciembre, parte en marzo.", CY[2])}
+  ${brandRow(false, `2 / ${N}`)}
+</div>`);
+
+  // 3 — Y el mercado tampoco se deja apurar. Es lo único de este post
+  // que lleva cifras, y por eso lleva pie de fuente.
+  const statFila = (y, valor, label) => `
+<div style="position:absolute;left:72px;top:${y}px;width:340px;font-family:'Plus Jakarta Sans',sans-serif;
+  font-weight:800;font-size:62px;color:${navy};letter-spacing:-.03em">${valor}</div>
+<div style="position:absolute;left:440px;right:72px;top:${y + 12}px;font-family:Inter,sans-serif;
+  font-weight:400;font-size:28px;color:${C.slate};line-height:1.4">${label}</div>`;
+
+  const slideMercado = () => shell(`
+<div class="slide" style="background:#fff">
+  ${header("Los n&uacute;meros", NAME)}
+  <div style="position:absolute;left:72px;right:72px;top:180px">
+    <h1 style="color:${navy};font-size:50px;line-height:1.18">Y el mercado no<br>se deja apurar</h1>
+  </div>
+
+  ${statFila(430, "1,21%", "de vacancia en bodegas clase A")}
+  ${statFila(570, "61,5%", "de la superficie en construcci&oacute;n ya tiene arrendatario")}
+  ${statFila(730, "4 a 5", "a&ntilde;os es lo que toma desarrollar una bodega desde cero")}
+
+  <div style="position:absolute;left:72px;right:72px;top:900px;border-top:2px solid ${C.border};padding-top:30px">
+    <div style="font-family:Inter,sans-serif;font-weight:400;font-size:29px;color:${C.slate};line-height:1.45">
+      No es un plazo que se comprima cotizando m&aacute;s r&aacute;pido.
+    </div>
+  </div>
+  <div style="position:absolute;left:72px;right:72px;top:1060px;font-family:'IBM Plex Mono',monospace;
+    font-weight:500;font-size:24px;letter-spacing:.04em;text-transform:uppercase;color:${C.slate};
+    white-space:nowrap;overflow:hidden">Fuente: NAI Sarr&agrave; &middot; Cushman &amp; Wakefield &middot; CBRE</div>
+  ${brandRow(false, `3 / ${N}`)}
+</div>`);
+
+  // 4 — Los pasos. Marcadores cuadrados sobre una línea, para que no se
+  // lea como repetición de los círculos de la lámina 2.
+  const PX = 96;
+  const PY = [490, 700, 910];
+
+  const paso = (title, desc, y) => `
+<div style="position:absolute;left:${PX - 11}px;top:${y - 48}px;width:22px;height:22px;background:${navy};
+  border-radius:4px"></div>
+<div style="position:absolute;left:${PX + 64}px;top:${y - 58}px;width:820px">
+  <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:33px;color:${navy};
+    letter-spacing:-.01em">${title}</div>
+  <div style="font-family:Inter,sans-serif;font-weight:400;font-size:29px;color:${C.slate};line-height:1.4;
+    margin-top:12px">${desc}</div>
+</div>`;
+
+  const slidePasos = () => shell(`
+<div class="slide" style="background:#fff">
+  ${header("El proceso", NAME)}
+  <div style="position:absolute;left:72px;right:72px;top:180px">
+    <h1 style="color:${navy};font-size:50px;line-height:1.18">Los pasos que hay<br>que hacer igual</h1>
+  </div>
+  <div style="position:absolute;left:${PX - 1.5}px;top:${PY[0] - 37}px;width:3px;height:${PY[2] - PY[0]}px;
+    background:${C.border}"></div>
+  ${paso("Cotizar y visitar", "Ver el radier, la altura &uacute;til, el patio. Nadie firma una bodega por foto.", PY[0])}
+  ${paso("Negociar y firmar", "Plazo, reajuste, garant&iacute;a, qui&eacute;n paga las mantenciones.", PY[1])}
+  ${paso("Habilitar y mudar", "El&eacute;ctrico, racks, traslado. Esta es la parte que depende de terceros con agenda.", PY[2])}
+
+  <div style="position:absolute;left:72px;right:72px;top:1040px;border-top:2px solid ${C.border};padding-top:30px">
+    <div style="font-family:Inter,sans-serif;font-weight:400;font-size:29px;color:${C.slate};line-height:1.45">
+      Ninguno se salta. Por eso el plazo se cuenta hacia atr&aacute;s desde el 18 de diciembre.
+    </div>
+  </div>
+  ${brandRow(false, `4 / ${N}`)}
+</div>`);
+
+  const slideCta = () =>
+    ctaSlide({
+      eyebrow: `${NAME} &middot; Noviembre 2026`,
+      title: "&iquest;Vas a necesitar<br>m&aacute;s espacio?",
+      sub: "Cu&eacute;ntanos metraje y uso,<br>y te cotizamos hoy mismo.",
+      counter: `${N} / ${N}`,
+    });
+
+  return {
+    id: "cierre-de-ano-plazo-para-instalarse",
+    name: "Cierre de año",
+    slides: [slideCover, slideCalendario, slideMercado, slidePasos, slideCta],
+  };
+}
+
 // ── Render ────────────────────────────────────────────────────────────
-const POSTS = [postEcommerce(), postPoloSur()];
+const POSTS = [postEcommerce(), postPoloSur(), postCierreDeAno()];
 
 (async () => {
   const filtro = process.argv.slice(2);

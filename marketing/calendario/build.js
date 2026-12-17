@@ -53,17 +53,26 @@ const fuenteClara = (txt) => `
 // ── Láminas ───────────────────────────────────────────────────────────────────
 const laminas = [
 
-  // 1 · Portada — foto a sangre
+  // 1 · Portada — la foto es una banda, el texto va sobre navy sólido.
+  // REGLA: nunca texto encima de la imagen. Un cielo claro o una nave blanca
+  // se comen cualquier texto blanco, por mucho degradado que se le ponga.
   () => shell(`
-<div class="slide">
-  <img class="bg" src="${photo("el-barrancon", 1)}">
-  <div class="scrim"></div>
-  <div style="position:absolute;inset:0;background:linear-gradient(to bottom,${C.navy}cc 0%,${C.navy}33 30%,transparent 55%)"></div>
-  <div style="position:absolute;left:72px;top:118px;font-family:'IBM Plex Mono',monospace;
-    font-weight:500;font-size:22px;letter-spacing:.24em;color:${C.blueLight}">DICIEMBRE 2026</div>
-  <div style="position:absolute;left:72px;right:72px;bottom:230px">
-    <h1 style="font-size:84px">Si tu bodega tiene<br>que estar operando<br>en marzo, la decisi&oacute;n<br>no es de enero.</h1>
-    <div style="width:78px;height:3px;background:${C.blue};margin:36px 0 0"></div>
+<div class="slide" style="background:${C.navy}">
+  <div style="position:absolute;left:0;top:0;width:${W}px;height:660px;overflow:hidden">
+    <img class="bg" src="${photo("el-barrancon", 1)}">
+    <div style="position:absolute;inset:0;background:${C.navy}33"></div>
+    <div style="position:absolute;left:0;right:0;bottom:0;height:160px;
+      background:linear-gradient(to bottom,transparent,${C.navy})"></div>
+  </div>
+  <div style="position:absolute;left:72px;top:112px;font-family:'IBM Plex Mono',monospace;
+    font-weight:700;font-size:22px;letter-spacing:.24em;color:#fff;
+    background:${C.navy};padding:14px 22px">DICIEMBRE 2026</div>
+  <div style="position:absolute;left:72px;right:72px;top:706px">
+    <div style="width:78px;height:4px;background:${C.blue};margin-bottom:38px"></div>
+    <h1 style="font-size:76px">Si tu bodega tiene<br>que estar operando<br>en marzo, la decisi&oacute;n<br>no es de enero.</h1>
+    <div style="font-family:Inter,sans-serif;font-weight:300;font-size:29px;line-height:1.45;
+      color:rgba(255,255,255,.78);margin-top:30px">El mercado industrial de Santiago,
+      y lo que el calendario le hace a una b&uacute;squeda.</div>
   </div>
   ${brandRow(true, `1 / ${TOTAL}`)}
 </div>`),
@@ -128,27 +137,28 @@ const laminas = [
   ${brandRow(true, `3 / ${TOTAL}`)}
 </div>`),
 
-  // 4 · 6 de cada 10 — foto con dato
+  // 4 · 6 de cada 10 — banda de foto arriba, todo el texto sobre navy
   () => shell(`
-<div class="slide">
-  <img class="bg" src="${photo("bosque-catemito", 1)}">
-  <div class="scrim"></div>
-  <div style="position:absolute;inset:0;background:${C.navy}66"></div>
+<div class="slide" style="background:${C.navy}">
   ${cabecera(true)}
-  <div style="position:absolute;left:72px;right:72px;top:190px">
-    <h2 style="font-size:58px;margin:0">Y lo que se est&aacute;<br>construyendo ya<br>tiene due&ntilde;o</h2>
+  <div style="position:absolute;left:0;top:92px;width:${W}px;height:330px;overflow:hidden">
+    <img class="bg" src="${photo("bosque-catemito", 1)}">
+    <div style="position:absolute;inset:0;background:${C.navy}26"></div>
+    <div style="position:absolute;left:0;right:0;bottom:0;height:110px;
+      background:linear-gradient(to bottom,transparent,${C.navy})"></div>
   </div>
-  <div style="position:absolute;left:72px;right:72px;top:530px">
-    <div style="display:flex;gap:14px">
+  <div style="position:absolute;left:72px;right:72px;top:470px">
+    <h2 style="font-size:54px;margin:0">Y lo que se est&aacute; construyendo<br>ya tiene due&ntilde;o</h2>
+    <div style="display:flex;gap:14px;margin-top:44px">
       ${Array.from({ length: 10 }, (_, i) => `
-        <div style="flex:1;height:104px;background:${i < 6 ? C.blue : "rgba(255,255,255,.2)"};
-          border:3px solid ${i < 6 ? C.blue : "rgba(255,255,255,.42)"}"></div>`).join("")}
+        <div style="flex:1;height:96px;background:${i < 6 ? C.blue : "transparent"};
+          border:3px solid ${i < 6 ? C.blue : "rgba(255,255,255,.38)"}"></div>`).join("")}
     </div>
-    <div style="font-family:Fraunces,Georgia,serif;font-weight:600;font-size:62px;color:#fff;
-      line-height:1.1;margin-top:40px">6 de cada 10 m&sup2; en obra<br>ya ten&iacute;an contrato firmado</div>
+    <div style="font-family:Fraunces,Georgia,serif;font-weight:600;font-size:52px;color:#fff;
+      line-height:1.14;margin-top:40px">6 de cada 10 m&sup2; en obra<br>ya ten&iacute;an contrato firmado</div>
     <div style="font-family:Inter,sans-serif;font-weight:300;font-size:29px;line-height:1.45;
-      color:rgba(255,255,255,.84);margin-top:26px;max-width:880px">681.932 m&sup2; en construcci&oacute;n,
-      419.632 comprometidos. Esperar a que se desocupe algo nuevo tampoco es un plan.</div>
+      color:rgba(255,255,255,.82);margin-top:24px">681.932 m&sup2; en construcci&oacute;n,
+      419.632 comprometidos. Esperar a que entre oferta nueva tampoco es un plan.</div>
   </div>
   ${fuente("Cushman &amp; Wakefield &middot; segundo trimestre 2026")}
   ${brandRow(true, `4 / ${TOTAL}`)}
@@ -214,26 +224,28 @@ const laminas = [
   ${brandRow(false, `6 / ${TOTAL}`)}
 </div>`),
 
-  // 7 · Cierre — foto a sangre
+  // 7 · Cierre — banda de foto arriba, texto sobre navy
   () => shell(`
-<div class="slide">
-  <img class="bg" src="${photo("inversiones-duramet", 1)}">
-  <div class="scrim"></div>
-  <div style="position:absolute;inset:0;background:${C.navy}80"></div>
-  <div style="position:absolute;left:72px;right:72px;top:300px">
-    <h1 style="font-size:70px">Si marzo es tu fecha,<br>diciembre es tu mes.</h1>
-    <div style="width:78px;height:3px;background:${C.blue};margin:40px 0 36px"></div>
-    <div style="font-family:Inter,sans-serif;font-weight:300;font-size:31px;line-height:1.45;
-      color:rgba(255,255,255,.88);max-width:880px">No porque el precio vaya a subir
+<div class="slide" style="background:${C.navy}">
+  <div style="position:absolute;left:0;top:0;width:${W}px;height:470px;overflow:hidden">
+    <img class="bg" src="${photo("inversiones-duramet", 1)}">
+    <div style="position:absolute;inset:0;background:${C.navy}26"></div>
+    <div style="position:absolute;left:0;right:0;bottom:0;height:130px;
+      background:linear-gradient(to bottom,transparent,${C.navy})"></div>
+  </div>
+  <div style="position:absolute;left:72px;right:72px;top:530px">
+    <h1 style="font-size:64px">Si marzo es tu fecha,<br>diciembre es tu mes.</h1>
+    <div style="width:78px;height:4px;background:${C.blue};margin:36px 0 32px"></div>
+    <div style="font-family:Inter,sans-serif;font-weight:300;font-size:30px;line-height:1.45;
+      color:rgba(255,255,255,.86)">No porque el precio vaya a subir
       &mdash;en 2026 no se movi&oacute;&mdash;, sino porque lo que queda disponible se mira,
       se descarta y se vuelve a mirar. Y eso toma tiempo que enero no tiene.</div>
   </div>
-  <div style="position:absolute;left:72px;right:72px;bottom:240px">
-    <div style="height:1px;background:rgba(255,255,255,.22);margin-bottom:28px"></div>
+  <div style="position:absolute;left:72px;right:72px;bottom:208px">
+    <div style="height:1px;background:rgba(255,255,255,.22);margin-bottom:26px"></div>
     <div style="font-family:Inter,sans-serif;font-weight:300;font-size:28px;line-height:1.42;
-      color:rgba(255,255,255,.76)">Seguimos el mercado industrial de la Regi&oacute;n Metropolitana
-      y publicamos lo que encontramos, con las fuentes a la vista.
-      <b style="font-weight:500;color:#fff">S&iacute;guenos.</b></div>
+      color:rgba(255,255,255,.78)">Analizamos el mercado industrial de la Regi&oacute;n Metropolitana.
+      Cada cifra, con su fuente. <b style="font-weight:500;color:#fff">S&iacute;guenos.</b></div>
   </div>
   ${brandRow(true, `${TOTAL} / ${TOTAL}`)}
 </div>`),
@@ -296,19 +308,23 @@ const liFicha = (n, { kicker, dato, unidad, pie, titulo, parrafos, cierre }) => 
 </div>`);
 
 const laminasLi = [
-  // 1 · Portada, a sangre
+  // 1 · Portada — banda de foto, texto sobre navy
   () => shell(`
-<div class="slide">
-  <img class="bg" src="${photo("el-barrancon", 1)}">
-  <div class="scrim"></div>
-  <div style="position:absolute;inset:0;background:linear-gradient(to bottom,${C.navy}d9 0%,${C.navy}40 34%,transparent 58%)"></div>
-  <div style="position:absolute;left:72px;top:110px;font-family:'IBM Plex Mono',monospace;
-    font-weight:500;font-size:21px;letter-spacing:.24em;color:${C.blueLight}">DICIEMBRE 2026 &middot; MERCADO INDUSTRIAL RM</div>
-  <div style="position:absolute;left:72px;right:72px;bottom:210px">
-    <h1 style="font-size:72px">El calendario entr&oacute;<br>a la ecuaci&oacute;n</h1>
-    <div style="width:78px;height:3px;background:${C.blue};margin:34px 0 30px"></div>
+<div class="slide" style="background:${C.navy}">
+  <div style="position:absolute;left:0;top:0;width:${W}px;height:600px;overflow:hidden">
+    <img class="bg" src="${photo("el-barrancon", 1)}">
+    <div style="position:absolute;inset:0;background:${C.navy}26"></div>
+    <div style="position:absolute;left:0;right:0;bottom:0;height:140px;
+      background:linear-gradient(to bottom,transparent,${C.navy})"></div>
+  </div>
+  <div style="position:absolute;left:72px;top:104px;font-family:'IBM Plex Mono',monospace;
+    font-weight:700;font-size:21px;letter-spacing:.22em;color:#fff;
+    background:${C.navy};padding:14px 22px">DICIEMBRE 2026 &middot; MERCADO INDUSTRIAL RM</div>
+  <div style="position:absolute;left:72px;right:72px;top:664px">
+    <div style="width:78px;height:4px;background:${C.blue};margin-bottom:36px"></div>
+    <h1 style="font-size:70px">El calendario entr&oacute;<br>a la ecuaci&oacute;n</h1>
     <div style="font-family:Inter,sans-serif;font-weight:300;font-size:30px;line-height:1.45;
-      color:rgba(255,255,255,.88);max-width:860px">Por qu&eacute; con 1,21% de vacancia en clase A,
+      color:rgba(255,255,255,.84);margin-top:32px">Por qu&eacute; con 1,21% de vacancia en clase A,
       la fecha de la decisi&oacute;n pesa m&aacute;s que el precio.</div>
   </div>
   ${brandRow(true, "1 / 5")}
@@ -364,7 +380,7 @@ const laminasLi = [
       "<b style=\"font-weight:600;color:${C.navy}\">Si a&uacute;n no sabes cu&aacute;nto vas a crecer.</b> Un metraje elegido con prisa se corrige mud&aacute;ndose, y mudarse cuesta m&aacute;s que arrendar de m&aacute;s.",
       "<b style=\"font-weight:600;color:${C.navy}\">Si lo tuyo es construcci&oacute;n a medida.</b> Ese plazo se mide en meses de obra, no de b&uacute;squeda.",
     ],
-    cierre: "Seguimos el mercado industrial de la RM y publicamos lo que encontramos, con las fuentes a la vista.",
+    cierre: "Analizamos el mercado industrial de la RM. Cada cifra, con su fuente.",
   }),
 ];
 

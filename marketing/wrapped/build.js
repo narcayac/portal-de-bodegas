@@ -256,8 +256,8 @@ const laminas = [
   <div style="position:absolute;left:72px;right:72px;top:884px">
     <div style="height:1px;background:rgba(255,255,255,.22);margin-bottom:30px"></div>
     <div style="font-family:Inter,sans-serif;font-weight:300;font-size:28px;line-height:1.42;
-      color:rgba(255,255,255,.76)">Seguimos el mercado industrial de la Regi&oacute;n Metropolitana
-      y publicamos lo que encontramos, con las fuentes a la vista.
+      color:rgba(255,255,255,.76)">Analizamos el mercado industrial de la Regi&oacute;n Metropolitana.
+      Cada cifra, con su fuente.
       <b style="font-weight:500;color:#fff">S&iacute;guenos para el pr&oacute;ximo informe.</b></div>
   </div>
   ${brandRow(true, `${TOTAL} / ${TOTAL}`)}

@@ -46,9 +46,12 @@ de agosto, septiembre y octubre: tres, no todos. En una pieza cuyo argumento
 entero es el rigor de las cifras, una sobrepromesa en la última lámina se
 lleva puesto lo anterior.
 
-La fórmula correcta no compromete frecuencia: *"seguimos el mercado y
-publicamos lo que encontramos, con las fuentes a la vista"*. Se corrigió
-también en `../decisiones/`, que arrastraba la misma frase.
+La fórmula no debe comprometer frecuencia. La primera versión decía
+*"publicamos lo que encontramos"*, que Nati descartó por sonar amateur: da la
+imagen de alguien que tropieza con los datos, no de alguien que los analiza.
+La fórmula vigente es *"Analizamos el mercado industrial de la Región
+Metropolitana. Cada cifra, con su fuente."* Se corrigió también en
+`../decisiones/` y `../calendario/`, que arrastraban la frase anterior.
 
 La lámina de cierre pasó además de ser un CTA genérico a dejar una
 conclusión —qué significa el año para 2027—, con el seguimiento colgando de

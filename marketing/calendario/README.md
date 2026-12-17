@@ -47,3 +47,20 @@ razonamiento, no el gancho. Las dos columnas comparten centro vertical.
 - `salida/diciembre-operativo-linkedin/primer-comentario.txt` — el enlace a la
   guía va en el primer comentario, no en el cuerpo: en LinkedIn un enlace en el
   post reduce el alcance.
+
+## Correcciones aplicadas el 17 de diciembre
+
+**El texto no puede ir sobre la foto.** La primera versión ponía los titulares
+encima de la imagen con un degradado detrás. Nati lo rechazó por ilegible, y
+tenía razón: en la lámina 4 el título blanco caía sobre cielo despejado y sobre
+una nave blanca. Un degradado no resuelve esto, porque depende de qué haya en la
+foto. Ahora la foto ocupa una banda con borde duro y **todo el texto va sobre
+navy sólido**. Afecta a las láminas 1, 4 y 7 de Instagram y la 1 de LinkedIn.
+
+**"Publicamos lo que encontramos" queda descartado.** Suena amateur. La fórmula
+vigente es *"Analizamos el mercado industrial de la Región Metropolitana. Cada
+cifra, con su fuente."* Se corrigió también en `../wrapped/` y `../decisiones/`,
+que arrastraban la frase.
+
+Las dos reglas quedaron en el `CLAUDE.md` del repositorio para que no se vuelvan
+a perder entre conversaciones.

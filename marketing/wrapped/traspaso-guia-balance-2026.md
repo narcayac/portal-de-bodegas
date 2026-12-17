@@ -105,8 +105,9 @@ estaba publicado antes.
 
 **6. No prometer cadencia mensual.** Se publicaron informes de agosto,
 septiembre y octubre: tres, no todos los meses. La fórmula que se dejó en
-las piezas es "seguimos el mercado y publicamos lo que encontramos, con las
-fuentes a la vista".
+las piezas es "Analizamos el mercado industrial de la Región Metropolitana.
+Cada cifra, con su fuente." No usar "publicamos lo que encontramos": suena
+amateur y está descartado.
 
 ## Piezas ya producidas
 

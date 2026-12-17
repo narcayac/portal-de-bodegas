@@ -304,7 +304,7 @@ const liCierre = (p, total) =>
     <h1 style="font-size:62px">&iquest;Cu&aacute;l de las cinco<br>se discute m&aacute;s<br>en tu operaci&oacute;n?</h1>
     <div class="sub" style="margin-top:30px">
       Cinco recintos propios desde 180 m&sup2;, con trato directo con el propietario.
-      Seguimos el mercado industrial de la RM y publicamos lo que encontramos.
+      Analizamos el mercado industrial de la RM. Cada cifra, con su fuente.
     </div>
   </div>
   ${brandRow(true, `${total} / ${total}`)}

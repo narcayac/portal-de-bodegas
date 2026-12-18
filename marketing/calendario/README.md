@@ -9,8 +9,8 @@ node build.js
 
 Genera dos versiones:
 
-- `salida/diciembre-operativo/` — 7 láminas 1080×1350 para carrusel de Instagram
-- `salida/diciembre-operativo-linkedin/` — 5 láminas + PDF para documento de LinkedIn
+- `salida/diciembre-operativo/` — 8 láminas 1080×1350 para carrusel de Instagram
+- `salida/diciembre-operativo-linkedin/` — 6 láminas + PDF para documento de LinkedIn
 
 ## Las reglas que gobiernan esta pieza
 
@@ -64,3 +64,20 @@ que arrastraban la frase.
 
 Las dos reglas quedaron en el `CLAUDE.md` del repositorio para que no se vuelvan
 a perder entre conversaciones.
+
+## Segunda corrección del 18 de diciembre
+
+**La línea de autoridad sale de las láminas.** El cierre decía "Analizamos el
+mercado industrial de la Región Metropolitana. Cada cifra, con su fuente." Esa
+frase es correcta, pero en la lámina ocupa espacio sin decir nada nuevo: quien
+llegó hasta el final ya vio las fuentes al pie de cada cifra. **Vive en el
+caption, no en la pieza.**
+
+**Cada versión cierra con una lámina de CTA.** Instagram pasa de 7 a 8 láminas y
+LinkedIn de 5 a 6. La lámina de CTA tiene poco texto a propósito: una pregunta
+corta —"¿Marzo es tu fecha?"—, una línea de respaldo y **una sola acción**.
+WhatsApp en Instagram, el dominio en LinkedIn, donde la conversación empieza en
+el post y no en el teléfono.
+
+El cierre argumental sigue siendo la lámina anterior. La de CTA no argumenta:
+sólo da dónde golpear.

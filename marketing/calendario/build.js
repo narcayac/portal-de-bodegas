@@ -24,12 +24,12 @@
 const fs = require("fs");
 const path = require("path");
 const { chromium } = require("playwright");
-const { C, shell, brandRow, photo, chromePath } = require("../shared/brand.js");
+const { C, shell, brandRow, photo, whatsappButton, chromePath } = require("../shared/brand.js");
 
 const CHROME = chromePath();
 const W = 1080;
 const H = 1350;
-const TOTAL = 7;
+const TOTAL = 8;
 
 // ── Piezas comunes ────────────────────────────────────────────────────────────
 const cabecera = (oscura) => `
@@ -227,13 +227,13 @@ const laminas = [
   // 7 · Cierre — banda de foto arriba, texto sobre navy
   () => shell(`
 <div class="slide" style="background:${C.navy}">
-  <div style="position:absolute;left:0;top:0;width:${W}px;height:470px;overflow:hidden">
+  <div style="position:absolute;left:0;top:0;width:${W}px;height:620px;overflow:hidden">
     <img class="bg" src="${photo("inversiones-duramet", 1)}">
     <div style="position:absolute;inset:0;background:${C.navy}26"></div>
     <div style="position:absolute;left:0;right:0;bottom:0;height:130px;
       background:linear-gradient(to bottom,transparent,${C.navy})"></div>
   </div>
-  <div style="position:absolute;left:72px;right:72px;top:530px">
+  <div style="position:absolute;left:72px;right:72px;top:684px">
     <h1 style="font-size:64px">Si marzo es tu fecha,<br>diciembre es tu mes.</h1>
     <div style="width:78px;height:4px;background:${C.blue};margin:36px 0 32px"></div>
     <div style="font-family:Inter,sans-serif;font-weight:300;font-size:30px;line-height:1.45;
@@ -241,11 +241,24 @@ const laminas = [
       &mdash;en 2026 no se movi&oacute;&mdash;, sino porque lo que queda disponible se mira,
       se descarta y se vuelve a mirar. Y eso toma tiempo que enero no tiene.</div>
   </div>
-  <div style="position:absolute;left:72px;right:72px;bottom:208px">
-    <div style="height:1px;background:rgba(255,255,255,.22);margin-bottom:26px"></div>
-    <div style="font-family:Inter,sans-serif;font-weight:300;font-size:28px;line-height:1.42;
-      color:rgba(255,255,255,.78)">Analizamos el mercado industrial de la Regi&oacute;n Metropolitana.
-      Cada cifra, con su fuente. <b style="font-weight:500;color:#fff">S&iacute;guenos.</b></div>
+  ${brandRow(true, `7 / ${TOTAL}`)}
+</div>`),
+
+  // 8 · CTA — poco texto, una sola acción.
+  // El cierre argumental es la 7. Esta sólo existe para que haya dónde
+  // golpear. Nada de "analizamos el mercado": eso vive en el caption.
+  () => shell(`
+<div class="slide" style="background:${C.navy}">
+  <div style="position:absolute;left:0;top:0;width:${W}px;height:10px;background:${C.blue}"></div>
+  <div style="position:absolute;left:72px;right:72px;top:10px;bottom:150px;
+    display:flex;flex-direction:column;justify-content:center">
+    <div style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:23px;
+      letter-spacing:.24em;color:${C.blueLight}">SAN BERNARDO &middot; TRATO DIRECTO</div>
+    <h1 style="font-size:92px;margin-top:34px">&iquest;Marzo es<br>tu fecha?</h1>
+    <div style="font-family:Inter,sans-serif;font-weight:300;font-size:33px;line-height:1.45;
+      color:rgba(255,255,255,.84);margin-top:34px">Cinco recintos, de 180 a 14.000 m&sup2;.<br>
+      Sin comisi&oacute;n de corretaje.</div>
+    <div style="margin-top:-8px">${whatsappButton("Escr&iacute;benos")}</div>
   </div>
   ${brandRow(true, `${TOTAL} / ${TOTAL}`)}
 </div>`),
@@ -257,6 +270,7 @@ const laminas = [
 // razonamiento, no el gancho. Cinco láminas en vez de siete, cada una con una
 // banda de datos a la izquierda y el desarrollo a la derecha.
 const BANDA = 348; // ancho de la columna de dato
+const TOTAL_LI = 6;
 
 const liCabecera = `
 <div style="position:absolute;left:0;top:0;width:${W}px;height:88px;background:${C.navy};
@@ -303,7 +317,7 @@ const liFicha = (n, { kicker, dato, unidad, pie, titulo, parrafos, cierre }) => 
     <div style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:20px;
       letter-spacing:.14em;color:${C.slate}">PORTAL DE BODEGAS</div>
     <div style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:20px;
-      letter-spacing:.14em;color:${C.slate}">${n} / 5</div>
+      letter-spacing:.14em;color:${C.slate}">${n} / ${TOTAL_LI}</div>
   </div>
 </div>`);
 
@@ -327,7 +341,7 @@ const laminasLi = [
       color:rgba(255,255,255,.84);margin-top:32px">Por qu&eacute; con 1,21% de vacancia en clase A,
       la fecha de la decisi&oacute;n pesa m&aacute;s que el precio.</div>
   </div>
-  ${brandRow(true, "1 / 5")}
+  ${brandRow(true, `1 / ${TOTAL_LI}`)}
 </div>`),
 
   // 2 · La vacancia
@@ -380,8 +394,29 @@ const laminasLi = [
       "<b style=\"font-weight:600;color:${C.navy}\">Si a&uacute;n no sabes cu&aacute;nto vas a crecer.</b> Un metraje elegido con prisa se corrige mud&aacute;ndose, y mudarse cuesta m&aacute;s que arrendar de m&aacute;s.",
       "<b style=\"font-weight:600;color:${C.navy}\">Si lo tuyo es construcci&oacute;n a medida.</b> Ese plazo se mide en meses de obra, no de b&uacute;squeda.",
     ],
-    cierre: "Analizamos el mercado industrial de la RM. Cada cifra, con su fuente.",
+    cierre: "La pregunta &uacute;til no es si arrendar ahora o esperar. Es cu&aacute;ndo necesitas estar operando, y contar hacia atr&aacute;s desde ah&iacute;.",
   }),
+
+  // 6 · CTA — poco texto, una sola acción.
+  () => shell(`
+<div class="slide" style="background:${C.navy}">
+  <div style="position:absolute;left:0;top:0;width:${W}px;height:10px;background:${C.blue}"></div>
+  <div style="position:absolute;left:72px;right:72px;top:10px;bottom:150px;
+    display:flex;flex-direction:column;justify-content:center">
+    <div style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:22px;
+      letter-spacing:.24em;color:${C.blueLight}">SAN BERNARDO &middot; TRATO DIRECTO</div>
+    <h1 style="font-size:82px;margin-top:34px">&iquest;Marzo es<br>tu fecha?</h1>
+    <div style="font-family:Inter,sans-serif;font-weight:300;font-size:32px;line-height:1.45;
+      color:rgba(255,255,255,.84);margin-top:34px">Cinco recintos, de 180 a 14.000 m&sup2;.<br>
+      Arriendo directo con el propietario, sin comisi&oacute;n de corretaje.</div>
+    <div style="display:inline-flex;align-self:flex-start;align-items:center;background:${C.blue};
+      padding:28px 46px;margin-top:62px">
+      <span style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:36px;
+        color:#fff;letter-spacing:-.01em">portaldebodegas.cl</span>
+    </div>
+  </div>
+  ${brandRow(true, `${TOTAL_LI} / ${TOTAL_LI}`)}
+</div>`),
 ];
 
 // ── Render ────────────────────────────────────────────────────────────────────

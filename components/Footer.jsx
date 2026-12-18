@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { C, F, W, waUrl, HREF, SITE, PROJECTS } from "../lib/data";
+import { C, F, W, HREF, SITE, PROJECTS } from "../lib/data";
 import { LogoMark } from "./ui";
 
 export default function Footer() {
@@ -32,7 +32,7 @@ export default function Footer() {
               portaldebodegas.cl<br />
               San Bernardo · Región Metropolitana
             </p>
-            <a href={waUrl("Hola, quiero cotizar una bodega")} target="_blank" rel="noopener noreferrer"
+            <a href={`tel:${SITE.phone}`}
               style={{ fontFamily: F.body, fontSize: 13.5, color: C.blue, textDecoration: "none", borderBottom: `1px solid ${C.blue}`, paddingBottom: 1 }}>
               {SITE.phoneDisplay}
             </a>

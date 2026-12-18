@@ -1,4 +1,4 @@
-import { C, F, W, waUrl, SITE, FAQ_CONTACTO } from "../../lib/data";
+import { C, F, W, SITE, FAQ_CONTACTO } from "../../lib/data";
 import { JsonLd, faqSchema } from "../../components/ui";
 import FaqAccordion from "../../components/Faq";
 import { BtnWA } from "../../components/Buttons";
@@ -51,7 +51,7 @@ export default function ContactoPage() {
             {/* Contact card */}
             <div style={{ border: `0.5px solid ${C.border}`, borderTop: `2px solid ${C.navy}`, padding: "22px 24px", marginBottom: 28 }}>
               {[
-                ["Teléfono", SITE.phoneDisplay, waUrl("Hola, quisiera más información sobre una bodega")],
+                ["Teléfono", SITE.phoneDisplay, `tel:${SITE.phone}`],
                 ["Email", SITE.email, `mailto:${SITE.email}`],
                 ["Ubicación", "San Bernardo, Región Metropolitana", null],
               ].map(([label, value, href], i) => (

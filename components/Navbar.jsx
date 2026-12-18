@@ -3,8 +3,8 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown } from "lucide-react";
-import { C, F, waUrl, HREF, PROJECTS } from "../lib/data";
+import { ChevronDown, Phone } from "lucide-react";
+import { C, F, waUrl, HREF, PROJECTS, SITE } from "../lib/data";
 import { LogoMark, WhatsAppIcon } from "./ui";
 
 const W = { maxWidth: 1280, margin: "0 auto", padding: "0 40px" };
@@ -116,6 +116,17 @@ export default function Navbar() {
             })}
           </div>
         </div>
+
+        {/* Phone — always visible, pulsable on mobile */}
+        <a href={`tel:${SITE.phone}`} aria-label={`Llamar a Portal de Bodegas: ${SITE.phoneDisplay}`} title={SITE.phoneDisplay}
+          style={{
+            flexShrink: 0, display: "flex", alignItems: "center", gap: 6,
+            color: "rgba(255,255,255,0.85)", textDecoration: "none",
+            fontFamily: F.body, fontSize: 13, padding: "8px 6px",
+          }}>
+          <Phone size={16} />
+          <span className="hidden md:inline">{SITE.phoneDisplay}</span>
+        </a>
 
         {/* WhatsApp — appears on scroll */}
         <div style={{ flexShrink: 0, opacity: waVisible ? 1 : 0, transform: waVisible ? "translateY(0)" : "translateY(-6px)", pointerEvents: waVisible ? "auto" : "none", transition: "opacity .25s ease, transform .25s ease" }}>

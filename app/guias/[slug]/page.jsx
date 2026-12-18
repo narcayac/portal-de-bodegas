@@ -138,7 +138,7 @@ export default function GuiaPage({ params }) {
             {g.title}
           </h1>
           <p style={{ fontFamily: F.body, fontSize: 13, color: C.slateLight, margin: 0 }}>
-            Actualizado el {fmtDate(g.date)} · Portal de Bodegas
+            Actualizado el <time dateTime={g.date}>{fmtDate(g.date)}</time> · Portal de Bodegas
           </p>
         </div>
       </div>

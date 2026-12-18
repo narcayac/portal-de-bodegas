@@ -10,7 +10,7 @@ export const metadata = {
   ...pageMeta({
     title: "Portal de Bodegas | Arriendo de Bodegas para Empresas",
     description:
-      "Encuentra la bodega ideal para tu empresa. Varias alternativas disponibles en el sector sur de Santiago, distintos tamaños y trato directo, sin intermediarios.",
+      "Cinco recintos de bodegas en arriendo en San Bernardo, de 180 a 14.000 m², desde 0,13 UF/m². Trato directo con el propietario, sin comisión de corretaje.",
     path: "/",
   }),
   // Absolute: the brand leads this title, so the layout template must not re-append it.
@@ -151,7 +151,7 @@ export default function HomePage() {
       <section style={{ padding: "64px 0 0" }}>
         <div style={{ ...W, marginBottom: 24 }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
-            <SectionLabel>Proyectos disponibles</SectionLabel>
+            <SectionLabel as="h2">Proyectos disponibles</SectionLabel>
             <Link href={HREF.bodegas} style={{ fontFamily: F.body, fontSize: 13, color: C.blue, fontWeight: 500, textDecoration: "none" }}>
               Ver todos →
             </Link>
@@ -164,7 +164,7 @@ export default function HomePage() {
             <Link href={HREF.proyecto(PROJECTS[0].id)} style={{ borderRight: `0.5px solid ${C.border}`, textDecoration: "none", display: "block" }}>
               <ProjectImage projectId={PROJECTS[0].id} height={260} alt={PROJECTS[0].alt} />
               <div style={{ padding: "20px 24px 24px", borderTop: `0.5px solid ${C.border}` }}>
-                <div style={{ fontFamily: F.head, fontWeight: 700, fontSize: 20, color: C.navy, marginBottom: 4 }}>{PROJECTS[0].name}</div>
+                <h3 style={{ fontFamily: F.head, fontWeight: 700, fontSize: 20, color: C.navy, margin: "0 0 4px" }}>{PROJECTS[0].name}</h3>
                 <div style={{ fontFamily: F.body, fontSize: 12, color: C.slate, marginBottom: 14 }}>San Bernardo · Región Metropolitana</div>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                   <div>
@@ -186,7 +186,7 @@ export default function HomePage() {
                     <ProjectImage projectId={p.id} height={88} alt={p.alt} showStatus={false} />
                   </div>
                   <div style={{ padding: "14px 16px", display: "flex", flexDirection: "column", justifyContent: "center", flex: 1, minWidth: 0 }}>
-                    <div style={{ fontFamily: F.head, fontWeight: 700, fontSize: 14, color: C.navy, marginBottom: 2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{p.name}</div>
+                    <h3 style={{ fontFamily: F.head, fontWeight: 700, fontSize: 14, color: C.navy, margin: "0 0 2px", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{p.name}</h3>
                     <div style={{ fontFamily: F.body, fontSize: 11, color: C.slate, marginBottom: 5 }}>San Bernardo, RM</div>
                     <div style={{ fontFamily: F.head, fontWeight: 700, fontSize: 14, color: C.blue }}>
                       {p.min === p.max ? m2(p.min) : `${m2(p.min)} – ${m2(p.max)}`}
@@ -205,7 +205,7 @@ export default function HomePage() {
             <Link key={p.id} href={HREF.proyecto(p.id)} style={{ flex: "0 0 80%", scrollSnapAlign: "start", border: `0.5px solid ${C.border}`, textDecoration: "none", display: "block", backgroundColor: "white" }}>
               <ProjectImage projectId={p.id} height={180} alt={p.alt} />
               <div style={{ padding: "16px 18px 18px", borderTop: `0.5px solid ${C.border}` }}>
-                <div style={{ fontFamily: F.head, fontWeight: 700, fontSize: 18, color: C.navy, marginBottom: 3 }}>{p.name}</div>
+                <h3 style={{ fontFamily: F.head, fontWeight: 700, fontSize: 18, color: C.navy, margin: "0 0 3px" }}>{p.name}</h3>
                 <div style={{ fontFamily: F.body, fontSize: 12, color: C.slate, marginBottom: 10 }}>San Bernardo, RM</div>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                   <div style={{ fontFamily: F.head, fontWeight: 700, fontSize: 17, color: C.blue }}>

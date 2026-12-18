@@ -121,3 +121,9 @@ logística se planifica todo con lead time menos el metro cuadrado. El dato de
 mercado sostiene el argumento, pero el tema es de planificación, no de mercado.
 
 Las dos versiones terminan con una pregunta real, no retórica.
+
+**Hashtags.** Tres en LinkedIn, al final y en línea aparte. Los posts anteriores
+usaban cuatro o cinco; LinkedIn ya no usa hashtags para distribuir en el feed, así
+que a partir de cierto número sólo agregan ruido. Se eligen los que calzan con el
+ángulo del post, no los de siempre: acá, los tres de planificación y cadena de
+suministro. En Instagram sí siguen sirviendo y se mantienen seis.

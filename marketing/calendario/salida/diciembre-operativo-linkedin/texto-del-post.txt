@@ -1,25 +1,17 @@
-Hay una conversación que se repite en diciembre: "lo vemos en marzo".
+En logística se planifica todo con lead time. El transporte, el stock de seguridad, los tiempos de reposición, la capacidad de picking en temporada alta. Todo, menos el metro cuadrado.
 
-Este año esa frase cuesta más cara de lo habitual, y no por el precio.
+El espacio se trata como si estuviera siempre ahí, esperando. Durante años fue más o menos cierto.
 
-El precio promedio pedido se mantuvo en torno a 0,148 UF/m² durante todo 2026. Quien esperaba que la escasez empujara los valores al alza, no lo vio. Lo que sí cambió fue la disponibilidad.
+En 2026 dejó de serlo, y no por el precio.
 
-La vacancia de clase A cerró el primer semestre en 1,21%. El promedio del mercado fue 3,59%, pero ese promedio mezcla dos realidades: clase B quedó en 5,95%, casi cinco veces más. Si tu operación necesita radier industrial, energía trifásica y acceso para camión a diario, el mercado al que accedes no es el del 3,59%. Es el del 1,21%. (NAI Sarrà, primer semestre 2026)
+El promedio pedido se mantuvo en torno a 0,148 UF/m² al mes durante todo el año. Lo que se movió fue la disponibilidad. La vacancia de clase A cerró el primer semestre en 1,21% y la de clase B en 5,95%: el promedio del mercado, 3,59%, mezcla dos realidades que no se parecen. Si tu operación necesita radier industrial, energía trifásica y acceso para camión a diario, el mercado al que accedes es el primero, no el promedio.
 
-Y la oferta que viene en camino ya tiene destino: de los 681.932 m² en construcción, 419.632 están comprometidos. Seis de cada diez metros cuadrados en obra tienen contrato firmado antes de existir. (Cushman & Wakefield, segundo trimestre 2026)
+Y la oferta que viene ya tiene destino: de 681.932 m² en construcción, 419.632 están comprometidos.
 
-Entre esos dos datos y el calendario aparece el problema real.
+La consecuencia para planificación es concreta. El tiempo de búsqueda pasó a ser una variable del plan, no un trámite previo. Negociar sigue tomando una reunión o dos; encontrar, no. Y si a eso le sumas enero y febrero —que no cambian la oferta, pero sí el ritmo con que se puede visitar, comparar y cerrar—, la cuenta hacia atrás desde la fecha de operación se estira bastante más de lo que suele presupuestarse.
 
-Negociar un arriendo es una reunión, a veces dos: precio, plazo, garantías. Buscar es otra cosa — recorrer, descartar, volver a recorrer — y con 1,21% disponible esa parte se alarga sola. Enero y febrero no cambian la oferta, pero sí cambian el ritmo con que se puede visitar, comparar y cerrar.
+Esto no aplica a todos. Si tu contrato vence en el segundo semestre, adelantarte significa pagar dos arriendos. Si lo que viene es construcción a medida, el plazo se mide en meses de obra y el calendario es otro.
 
-El precio se negocia. La disponibilidad no.
+Pero si tu fecha de operación cae en el primer trimestre, el ejercicio de contar hacia atrás conviene hacerlo ahora y no en marzo.
 
-Ahora, la otra cara, porque no todo el mundo necesita decidir este mes:
-
-— Si tu contrato vence recién en el segundo semestre, firmar ahora es pagar dos arriendos.
-— Si todavía no tienes claro cuánto vas a crecer, un metraje elegido con prisa se corrige mudándose, y mudarse cuesta bastante más que arrendar metros de más.
-— Si lo que necesitas es construcción a medida, ese plazo se mide en meses de obra, no en meses de búsqueda. El calendario es otro.
-
-La pregunta útil no es "¿arriendo ahora o espero?". Es "¿cuándo necesito estar operando?", y contar hacia atrás desde ahí.
-
-¿Cómo lo están viendo en sus operaciones de cara a 2027?
+Una pregunta genuina para quienes manejan operaciones: ¿ya incorporas el tiempo de búsqueda de espacio en tu planificación, o todavía se trata como un trámite que se resuelve cuando toca?

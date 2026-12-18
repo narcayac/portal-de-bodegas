@@ -102,3 +102,22 @@ y el desarrollo vive en el caption. Medido sobre las láminas renderizadas
 
 LinkedIn quedó igual a propósito. Son 2,5 veces más texto que Instagram, y está
 bien: es otra audiencia y otro gesto de lectura.
+
+## Los captions no repiten las láminas
+
+Una vez que las láminas llevan los titulares, el caption tiene otro trabajo:
+explicar el mecanismo y hablarle a quien lo está viviendo. Si repite las
+mismas frases, sobra.
+
+**Instagram** abre con la situación, no con el dato: *"Nadie quiere ver bodegas
+en diciembre."* Explica qué se siente buscar con 1,21% disponible —visitas
+cuatro recintos, tres no sirven, el que servía se arrendó la semana pasada— y
+aclara de entrada que **no estamos diciendo que el precio vaya a subir**: en
+2026 no se movió. Eso es importante, porque sin esa aclaración la pieza se lee
+como urgencia inventada.
+
+**LinkedIn** entra por otro lado completamente distinto al del documento: en
+logística se planifica todo con lead time menos el metro cuadrado. El dato de
+mercado sostiene el argumento, pero el tema es de planificación, no de mercado.
+
+Las dos versiones terminan con una pregunta real, no retórica.

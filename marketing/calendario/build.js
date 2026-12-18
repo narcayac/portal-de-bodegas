@@ -50,12 +50,14 @@ const fuenteClara = (txt) => `
 <div style="position:absolute;left:72px;bottom:170px;font-family:'IBM Plex Mono',monospace;
   font-weight:400;font-size:21px;letter-spacing:.06em;color:${C.slate}">${txt}</div>`;
 
-// ── Láminas ───────────────────────────────────────────────────────────────────
+// ── Láminas · Instagram ───────────────────────────────────────────────────────
+// UNA IDEA POR LÁMINA. La primera versión era una pieza de LinkedIn puesta en
+// Instagram: párrafo de apoyo, línea de conclusión y descripción bajo cada
+// viñeta. En el teléfono eso no se lee, se desliza. Acá el titular ES el
+// contenido y el desarrollo vive en el caption, que es donde va quien lo quiere.
 const laminas = [
 
-  // 1 · Portada — la foto es una banda, el texto va sobre navy sólido.
-  // REGLA: nunca texto encima de la imagen. Un cielo claro o una nave blanca
-  // se comen cualquier texto blanco, por mucho degradado que se le ponga.
+  // 1 · Portada
   () => shell(`
 <div class="slide" style="background:${C.navy}">
   <div style="position:absolute;left:0;top:0;width:${W}px;height:660px;overflow:hidden">
@@ -67,77 +69,57 @@ const laminas = [
   <div style="position:absolute;left:72px;top:112px;font-family:'IBM Plex Mono',monospace;
     font-weight:700;font-size:22px;letter-spacing:.24em;color:#fff;
     background:${C.navy};padding:14px 22px">DICIEMBRE 2026</div>
-  <div style="position:absolute;left:72px;right:72px;top:706px">
-    <div style="width:78px;height:4px;background:${C.blue};margin-bottom:38px"></div>
-    <h1 style="font-size:76px">Si tu bodega tiene<br>que estar operando<br>en marzo, la decisi&oacute;n<br>no es de enero.</h1>
-    <div style="font-family:Inter,sans-serif;font-weight:300;font-size:29px;line-height:1.45;
-      color:rgba(255,255,255,.78);margin-top:30px">El mercado industrial de Santiago,
-      y lo que el calendario le hace a una b&uacute;squeda.</div>
+  <div style="position:absolute;left:72px;right:72px;top:740px">
+    <div style="width:78px;height:4px;background:${C.blue};margin-bottom:40px"></div>
+    <h1 style="font-size:104px;line-height:1.0">Marzo se<br>decide en<br>diciembre.</h1>
   </div>
   ${brandRow(true, `1 / ${TOTAL}`)}
 </div>`),
 
-  // 2 · El calendario — diagrama
+  // 2 · El calendario — el diagrama es el mensaje, sin párrafo
   () => shell(`
 <div class="slide" style="background:${C.navy}">
   ${cabecera(true)}
-  <div style="position:absolute;left:72px;right:72px;top:160px">
-    <h2 style="font-size:58px;margin:0">Lo que el verano<br>le hace a una b&uacute;squeda</h2>
-    <div style="font-family:Inter,sans-serif;font-weight:300;font-size:28px;line-height:1.45;
-      color:rgba(255,255,255,.78);margin-top:24px;max-width:860px">Enero y febrero no son meses malos.
-      Son meses cortos: vacaciones, equipos reducidos, obras detenidas y decisiones que esperan a marzo.</div>
+  <div style="position:absolute;left:72px;right:72px;top:200px">
+    <h2 style="font-size:62px;margin:0">Entre hoy y marzo<br>hay dos meses<br>que no cuentan.</h2>
   </div>
-
-  <div style="position:absolute;left:72px;right:72px;top:520px">
+  <div style="position:absolute;left:72px;right:72px;top:600px">
     ${[
       ["DIC", "Se decide", true],
       ["ENE", "Se detiene", false],
       ["FEB", "Se detiene", false],
       ["MAR", "Se opera", true],
     ].map(([mes, estado, activo], i) => `
-      <div style="display:flex;align-items:center;gap:28px;margin-bottom:${i === 3 ? 0 : 26}px">
-        <div style="width:132px;height:92px;flex:none;border:3px solid ${activo ? C.blue : "rgba(255,255,255,.22)"};
+      <div style="display:flex;align-items:center;gap:30px;margin-bottom:${i === 3 ? 0 : 30}px">
+        <div style="width:148px;height:104px;flex:none;border:3px solid ${activo ? C.blue : "rgba(255,255,255,.22)"};
           background:${activo ? C.blue : "transparent"};display:flex;align-items:center;justify-content:center">
-          <span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:32px;
+          <span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:36px;
             letter-spacing:.1em;color:${activo ? "#fff" : "rgba(255,255,255,.5)"}">${mes}</span>
         </div>
         <div style="flex:1;height:${activo ? 10 : 4}px;background:${activo ? C.blue : "rgba(255,255,255,.18)"}"></div>
-        <div style="width:230px;flex:none;font-family:Inter,sans-serif;font-weight:${activo ? 600 : 300};
-          font-size:30px;color:${activo ? "#fff" : "rgba(255,255,255,.52)"}">${estado}</div>
+        <div style="width:250px;flex:none;font-family:Inter,sans-serif;font-weight:${activo ? 600 : 300};
+          font-size:34px;color:${activo ? "#fff" : "rgba(255,255,255,.52)"}">${estado}</div>
       </div>`).join("")}
-  </div>
-
-  <div style="position:absolute;left:72px;right:72px;top:1010px">
-    <div style="height:1px;background:rgba(255,255,255,.22);margin-bottom:26px"></div>
-    <div style="font-family:Inter,sans-serif;font-weight:400;font-size:30px;line-height:1.4;color:#fff">
-      Entre la decisi&oacute;n y la operaci&oacute;n hay dos meses que casi no cuentan.</div>
   </div>
   ${brandRow(true, `2 / ${TOTAL}`)}
 </div>`),
 
-  // 3 · La cifra — 1,21%
+  // 3 · La cifra
   () => shell(`
 <div class="slide" style="background:${C.navy}">
   ${cabecera(true)}
-  <div style="position:absolute;left:72px;right:72px;top:210px">
-    <div style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:23px;
-      letter-spacing:.22em;color:${C.blueLight}">VACANCIA CLASE A</div>
-    <div style="font-family:Fraunces,Georgia,serif;font-weight:600;font-size:260px;color:#fff;
-      line-height:.92;letter-spacing:-.03em;margin-top:30px">1,21<span style="font-size:150px">%</span></div>
-    <div style="width:78px;height:3px;background:${C.blue};margin:44px 0 34px"></div>
-    <div style="font-family:Inter,sans-serif;font-weight:300;font-size:33px;line-height:1.45;
-      color:rgba(255,255,255,.88);max-width:880px">De cada cien bodegas de mayor est&aacute;ndar en la
-      Regi&oacute;n Metropolitana, poco m&aacute;s de <b style="font-weight:500;color:#fff">una</b> estaba disponible
-      al cierre del primer semestre.</div>
-    <div style="font-family:Inter,sans-serif;font-weight:300;font-size:29px;line-height:1.45;
-      color:rgba(255,255,255,.7);max-width:880px;margin-top:24px">El promedio del mercado fue 3,59%.
-      El promedio esconde que lo bueno ya no est&aacute;.</div>
+  <div style="position:absolute;left:72px;right:72px;top:300px">
+    <div style="font-family:Fraunces,Georgia,serif;font-weight:600;font-size:300px;color:#fff;
+      line-height:.9;letter-spacing:-.03em">1,21<span style="font-size:170px">%</span></div>
+    <div style="width:78px;height:4px;background:${C.blue};margin:52px 0 40px"></div>
+    <div style="font-family:Fraunces,Georgia,serif;font-weight:600;font-size:52px;color:#fff;
+      line-height:1.18">De las bodegas clase A,<br>eso quedaba disponible.</div>
   </div>
   ${fuente("NAI Sarr&agrave; &middot; primer semestre 2026")}
   ${brandRow(true, `3 / ${TOTAL}`)}
 </div>`),
 
-  // 4 · 6 de cada 10 — banda de foto arriba, todo el texto sobre navy
+  // 4 · 6 de cada 10
   () => shell(`
 <div class="slide" style="background:${C.navy}">
   ${cabecera(true)}
@@ -147,52 +129,43 @@ const laminas = [
     <div style="position:absolute;left:0;right:0;bottom:0;height:110px;
       background:linear-gradient(to bottom,transparent,${C.navy})"></div>
   </div>
-  <div style="position:absolute;left:72px;right:72px;top:470px">
-    <h2 style="font-size:54px;margin:0">Y lo que se est&aacute; construyendo<br>ya tiene due&ntilde;o</h2>
-    <div style="display:flex;gap:14px;margin-top:44px">
+  <div style="position:absolute;left:72px;right:72px;top:520px">
+    <div style="display:flex;gap:16px">
       ${Array.from({ length: 10 }, (_, i) => `
-        <div style="flex:1;height:96px;background:${i < 6 ? C.blue : "transparent"};
+        <div style="flex:1;height:112px;background:${i < 6 ? C.blue : "transparent"};
           border:3px solid ${i < 6 ? C.blue : "rgba(255,255,255,.38)"}"></div>`).join("")}
     </div>
-    <div style="font-family:Fraunces,Georgia,serif;font-weight:600;font-size:52px;color:#fff;
-      line-height:1.14;margin-top:40px">6 de cada 10 m&sup2; en obra<br>ya ten&iacute;an contrato firmado</div>
-    <div style="font-family:Inter,sans-serif;font-weight:300;font-size:29px;line-height:1.45;
-      color:rgba(255,255,255,.82);margin-top:24px">681.932 m&sup2; en construcci&oacute;n,
-      419.632 comprometidos. Esperar a que entre oferta nueva tampoco es un plan.</div>
+    <div style="font-family:Fraunces,Georgia,serif;font-weight:600;font-size:58px;color:#fff;
+      line-height:1.16;margin-top:60px">6 de cada 10 m&sup2;<br>en construcci&oacute;n<br>ya tienen due&ntilde;o.</div>
   </div>
   ${fuente("Cushman &amp; Wakefield &middot; segundo trimestre 2026")}
   ${brandRow(true, `4 / ${TOTAL}`)}
 </div>`),
 
-  // 5 · Buscar vs negociar — diagrama
+  // 5 · Buscar vs negociar — las barras hablan solas
   () => shell(`
 <div class="slide" style="background:${C.navy}">
   ${cabecera(true)}
-  <div style="position:absolute;left:72px;right:72px;top:170px">
-    <h2 style="font-size:58px;margin:0">Las dos mitades<br>no duran lo mismo</h2>
-  </div>
-  <div style="position:absolute;left:72px;right:72px;top:450px">
+  <div style="position:absolute;left:72px;right:72px;top:290px">
     ${[
-      ["NEGOCIAR", 26, "Una reuni&oacute;n, a veces dos. El precio, el plazo, las garant&iacute;as.", C.blueLight],
-      ["BUSCAR", 100, "Recorrer, descartar, volver a recorrer. Con 1,21% disponible, es la parte larga.", C.blue],
-    ].map(([t, ancho, d, color], i) => `
-      <div style="margin-bottom:${i === 0 ? 72 : 0}px">
-        <div style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:25px;
-          letter-spacing:.2em;color:${color};margin-bottom:20px">${t}</div>
-        <div style="height:66px;width:${ancho}%;background:${color};"></div>
-        <div style="font-family:Inter,sans-serif;font-weight:300;font-size:29px;line-height:1.42;
-          color:rgba(255,255,255,.82);margin-top:22px;max-width:880px">${d}</div>
+      ["NEGOCIAR", 24, C.blueLight],
+      ["BUSCAR", 100, C.blue],
+    ].map(([t, ancho, color], i) => `
+      <div style="margin-bottom:${i === 0 ? 86 : 0}px">
+        <div style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:30px;
+          letter-spacing:.2em;color:${color};margin-bottom:26px">${t}</div>
+        <div style="height:84px;width:${ancho}%;background:${color}"></div>
       </div>`).join("")}
   </div>
-  <div style="position:absolute;left:72px;right:72px;top:1020px">
-    <div style="height:1px;background:rgba(255,255,255,.22);margin-bottom:26px"></div>
-    <div style="font-family:Fraunces,Georgia,serif;font-weight:600;font-size:42px;color:#fff;line-height:1.2">
-      El precio se negocia. La disponibilidad no.</div>
+  <div style="position:absolute;left:72px;right:72px;top:790px">
+    <div style="width:78px;height:4px;background:${C.blue};margin-bottom:40px"></div>
+    <div style="font-family:Fraunces,Georgia,serif;font-weight:600;font-size:62px;color:#fff;
+      line-height:1.16">El precio se negocia.<br>La disponibilidad no.</div>
   </div>
   ${brandRow(true, `5 / ${TOTAL}`)}
 </div>`),
 
-  // 6 · Cuándo NO apurarse — lámina clara
+  // 6 · Cuándo no apurarse — tres líneas, sin desarrollo
   () => shell(`
 <div class="slide" style="background:#fff">
   <div style="position:absolute;left:0;top:0;width:${W}px;height:92px;background:#fff;
@@ -202,51 +175,42 @@ const laminas = [
     <div style="position:absolute;right:72px;top:34px;font-family:'IBM Plex Mono',monospace;
       font-weight:500;font-size:23px;letter-spacing:.2em;color:${C.slate}">EL A&Ntilde;O OPERATIVO</div>
   </div>
-  <div style="position:absolute;left:72px;right:72px;top:180px">
+  <div style="position:absolute;left:72px;right:72px;top:210px">
     <div style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:23px;
       letter-spacing:.22em;color:${C.blue}">LA OTRA CARA</div>
-    <h2 style="font-size:60px;color:${C.navy};margin-top:26px">Cu&aacute;ndo no conviene<br>apurarse</h2>
+    <h2 style="font-size:66px;color:${C.navy};margin-top:28px">No te apures si&hellip;</h2>
   </div>
-  <div style="position:absolute;left:72px;right:72px;top:470px">
+  <div style="position:absolute;left:72px;right:72px;top:520px">
     ${[
-      ["Si tu contrato actual vence reci&eacute;n en el segundo semestre", "Firmar ahora es pagar dos arriendos. Esperar te sale m&aacute;s barato que adelantarte."],
-      ["Si todav&iacute;a no sabes cu&aacute;nto vas a crecer", "Un metraje elegido con prisa se corrige mud&aacute;ndose, y mudarse cuesta m&aacute;s que arrendar de m&aacute;s."],
-      ["Si lo que necesitas es construcci&oacute;n a medida", "Ese plazo se mide en meses de obra, no en meses de b&uacute;squeda. El calendario es otro."],
-    ].map(([t, d], i) => `
-      <div style="padding:30px 0;border-top:${i === 0 ? `2px solid ${C.navy}` : `1px solid ${C.border}`}">
-        <div style="font-family:Fraunces,Georgia,serif;font-weight:600;font-size:36px;
+      "Tu contrato vence reci&eacute;n en el segundo semestre.",
+      "Todav&iacute;a no sabes cu&aacute;nto vas a crecer.",
+      "Lo que necesitas es construcci&oacute;n a medida.",
+    ].map((t, i) => `
+      <div style="padding:38px 0;border-top:${i === 0 ? `2px solid ${C.navy}` : `1px solid ${C.border}`}">
+        <div style="font-family:Fraunces,Georgia,serif;font-weight:600;font-size:44px;
           color:${C.navy};line-height:1.22">${t}</div>
-        <div style="font-family:Inter,sans-serif;font-weight:300;font-size:28px;line-height:1.45;
-          color:${C.slate};margin-top:14px">${d}</div>
       </div>`).join("")}
   </div>
-  ${fuenteClara("No todo el mundo necesita decidir este mes.")}
   ${brandRow(false, `6 / ${TOTAL}`)}
 </div>`),
 
-  // 7 · Cierre — banda de foto arriba, texto sobre navy
+  // 7 · Cierre — el titular, solo
   () => shell(`
 <div class="slide" style="background:${C.navy}">
-  <div style="position:absolute;left:0;top:0;width:${W}px;height:620px;overflow:hidden">
+  <div style="position:absolute;left:0;top:0;width:${W}px;height:680px;overflow:hidden">
     <img class="bg" src="${photo("inversiones-duramet", 1)}">
     <div style="position:absolute;inset:0;background:${C.navy}26"></div>
-    <div style="position:absolute;left:0;right:0;bottom:0;height:130px;
+    <div style="position:absolute;left:0;right:0;bottom:0;height:150px;
       background:linear-gradient(to bottom,transparent,${C.navy})"></div>
   </div>
-  <div style="position:absolute;left:72px;right:72px;top:684px">
-    <h1 style="font-size:64px">Si marzo es tu fecha,<br>diciembre es tu mes.</h1>
-    <div style="width:78px;height:4px;background:${C.blue};margin:36px 0 32px"></div>
-    <div style="font-family:Inter,sans-serif;font-weight:300;font-size:30px;line-height:1.45;
-      color:rgba(255,255,255,.86)">No porque el precio vaya a subir
-      &mdash;en 2026 no se movi&oacute;&mdash;, sino porque lo que queda disponible se mira,
-      se descarta y se vuelve a mirar. Y eso toma tiempo que enero no tiene.</div>
+  <div style="position:absolute;left:72px;right:72px;top:770px">
+    <div style="width:78px;height:4px;background:${C.blue};margin-bottom:40px"></div>
+    <h1 style="font-size:78px">Si marzo es tu fecha,<br>diciembre es tu mes.</h1>
   </div>
   ${brandRow(true, `7 / ${TOTAL}`)}
 </div>`),
 
   // 8 · CTA — poco texto, una sola acción.
-  // El cierre argumental es la 7. Esta sólo existe para que haya dónde
-  // golpear. Nada de "analizamos el mercado": eso vive en el caption.
   () => shell(`
 <div class="slide" style="background:${C.navy}">
   <div style="position:absolute;left:0;top:0;width:${W}px;height:10px;background:${C.blue}"></div>

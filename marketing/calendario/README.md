@@ -81,3 +81,24 @@ el post y no en el teléfono.
 
 El cierre argumental sigue siendo la lámina anterior. La de CTA no argumenta:
 sólo da dónde golpear.
+
+## Tercera corrección del 18 de diciembre
+
+**Instagram tenía densidad de LinkedIn.** La pieza se escribió una vez y se
+adaptó el formato, no el contenido: cada lámina llevaba titular, párrafo de
+apoyo, línea de conclusión y, en la de "cuándo no apurarse", una descripción
+bajo cada viñeta. Eso funciona en un documento de LinkedIn, que se lee; no en un
+carrusel de Instagram, que se desliza.
+
+Instagram se reescribió con **una idea por lámina**: el titular es el contenido
+y el desarrollo vive en el caption. Medido sobre las láminas renderizadas
+—incluyendo cabecera, fuente y fila de marca, igual en ambas versiones—:
+
+| | Palabras |
+|---|---:|
+| Instagram, versión anterior | 455 |
+| **Instagram, versión actual** | **190** |
+| LinkedIn (sin cambios) | 470 |
+
+LinkedIn quedó igual a propósito. Son 2,5 veces más texto que Instagram, y está
+bien: es otra audiencia y otro gesto de lectura.

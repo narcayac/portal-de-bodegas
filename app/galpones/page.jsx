@@ -6,6 +6,7 @@ import { SectionLabel, JsonLd, breadcrumbSchema, EquipGrid } from "../../compone
 import { ProjectImage } from "../../components/ProjectImage";
 import FaqAccordion from "../../components/Faq";
 import { BtnWA } from "../../components/Buttons";
+import QuickQuoteForm from "../../components/QuickQuoteForm";
 import { pageMeta } from "../../lib/seo";
 
 // Landing for the Google Ads "Galpones" ad group. Commercial intent: show what's
@@ -92,6 +93,8 @@ export default function GalponesPage() {
           </div>
         </div>
       </section>
+
+      <QuickQuoteForm title="¿Qué galpón necesitas?" page="/galpones/" />
 
       {/* Available projects */}
       <section>

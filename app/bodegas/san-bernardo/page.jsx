@@ -4,6 +4,7 @@ import { SectionLabel, JsonLd, breadcrumbSchema, faqSchema, EquipGrid } from "..
 import { ProjectImage } from "../../../components/ProjectImage";
 import FaqAccordion from "../../../components/Faq";
 import { BtnWA } from "../../../components/Buttons";
+import QuickQuoteForm from "../../../components/QuickQuoteForm";
 import { pageMeta } from "../../../lib/seo";
 
 // Subset of the general FAQ relevant to this landing (galpones + acopio + geo).
@@ -66,8 +67,12 @@ export default function SanBernardoPage() {
         </div>
       </div>
 
+      <div style={{ paddingTop: 40 }}>
+        <QuickQuoteForm title="¿Qué bodega necesitas?" page="/bodegas/san-bernardo/" />
+      </div>
+
       {/* Projects */}
-      <section style={{ padding: "56px 0 0" }}>
+      <section>
         <div style={{ ...W }}>
           <SectionLabel>Proyectos disponibles en San Bernardo</SectionLabel>
           <div className="grid grid-cols-1 md:grid-cols-2" style={{ border: `0.5px solid ${C.border}`, marginBottom: 56 }}>

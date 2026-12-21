@@ -1,6 +1,9 @@
+"use client";
+
 import Link from "next/link";
 import { C, F, W, HREF, SITE, PROJECTS } from "../lib/data";
 import { LogoMark } from "./ui";
+import { reopenConsentBanner } from "../lib/consent";
 
 export default function Footer() {
   const navItems = [["Inicio", HREF.home], ["Bodegas", HREF.bodegas], ["Bodegas en San Bernardo", HREF.sanBernardo], ["Guías", HREF.guias], ["Contacto", HREF.contacto]];
@@ -42,6 +45,13 @@ export default function Footer() {
           <p style={{ fontFamily: F.body, fontSize: 12, color: C.slateLight }}>© 2026 Portal de Bodegas · portaldebodegas.cl</p>
           <div style={{ display: "flex", gap: 20 }}>
             <Link href={HREF.privacidad} style={{ fontFamily: F.body, fontSize: 12, color: C.slateLight, textDecoration: "underline" }}>Política de Privacidad</Link>
+            <button
+              type="button"
+              onClick={reopenConsentBanner}
+              style={{ fontFamily: F.body, fontSize: 12, color: C.slateLight, textDecoration: "underline", background: "none", border: "none", padding: 0, cursor: "pointer" }}
+            >
+              Preferencias de cookies
+            </button>
           </div>
         </div>
       </div>

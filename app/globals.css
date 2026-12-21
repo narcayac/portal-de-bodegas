@@ -34,6 +34,9 @@ button, select, textarea, input {
 @media (max-width: 767px) {
   .wa-float { display: flex; }
 }
+/* While the cookie banner is up, lift the floating WhatsApp button clear of
+   it (the banner can run tall on narrow screens, text + stacked buttons). */
+.cookie-banner-visible .wa-float { bottom: 246px; }
 
 /* Home project carousel: mobile only — desktop shows the featured+list block.
    Display lives here (not inline) so the media query can hide it. */

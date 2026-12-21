@@ -205,3 +205,35 @@ En Instagram el reel rinde bastante más que el carrusel. En LinkedIn pasa lo
 contrario: los documentos superan al video nativo. Lo razonable es **el video en
 Instagram y el PDF en LinkedIn**, que además evita publicar el mismo argumento
 dos veces en el mismo lugar. El video igual funciona en LinkedIn si se prefiere.
+
+---
+
+## costos.js — Lo que no aparece en el precio por metro
+
+28 segundos. Contenido propio: el punto 9 del checklist publicado —"costos
+totales, no solo el canon"— nunca había salido a redes, y es el más útil de los
+diez.
+
+| Tiempo | Qué pasa |
+|---|---|
+| 0:00 – 0:04 | La foto retrocede; "El arriendo no es lo que te cuesta la bodega" |
+| 0:04 – 0:20 | Las siete líneas se apilan, una cada 2,1 s |
+| 0:20 – 0:24 | Corte a blanco: una bodega más cara puede salir más barata |
+| 0:24 – 0:28 | Cierre: "Pregunta las siete. A nosotros también." |
+
+**Por qué funciona siendo contraria a nuestro interés.** La pieza hace que
+cualquier arriendo —el nuestro incluido— se vea más caro que su titular de
+UF/m². Eso es exactamente la regla de no favorecernos siempre, y es lo que hace
+que se guarde en vez de que se pase de largo. Un arrendador que enseña a sumar
+los costos que no cotiza es el que termina ganando la visita. El cierre lo dice
+sin rodeos: *"A nosotros también."*
+
+**Límite duro: la pieza dice QUÉ PREGUNTAR, nunca CUÁNTO.** No hay cifras
+publicadas de gastos comunes, garantías ni habilitación, y en Chile el IVA del
+arriendo y las contribuciones dependen del inmueble y del contrato. Por eso cada
+línea es una pregunta y no un monto. Si alguna vez se agregan montos, tienen que
+venir de un documento citable.
+
+**El último cuadro de la lista muestra las siete juntas.** Es deliberado: es el
+cuadro que se captura en pantalla, que es como se guarda de verdad este tipo de
+contenido.

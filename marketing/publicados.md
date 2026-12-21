@@ -9,6 +9,7 @@ Actualizar al publicar, no después.
 | Fecha | Pieza | Canal | Carpeta |
 |---|---|---|---|
 | ~Dic 2026 | Wrapped 2026 — el año en que las bodegas se arrendaron antes de construirse | Instagram + LinkedIn | `wrapped/` |
+| Dic 2026 | El diciembre operativo — carrusel y documento | Instagram + LinkedIn | `calendario/` |
 | Oct 2026 | Mercado de bodegas en Santiago — Octubre 2026 | Sitio (guía) | `lib/guias.js` |
 | Sep 2026 | Mercado de bodegas en Santiago — Septiembre 2026 | Sitio (guía) | `lib/guias.js` |
 | Ago 2026 | Mercado de bodegas en Santiago — Agosto 2026 | Sitio (guía) | `lib/guias.js` |
@@ -18,7 +19,8 @@ Actualizar al publicar, no después.
 
 | Pieza | Canal previsto | Carpeta | Nota |
 |---|---|---|---|
-| El diciembre operativo | Instagram + LinkedIn | `calendario/` | Vence con diciembre |
+| Lo que no aparece en el precio por metro (video) | Instagram + LinkedIn | `video/costos.js` | Perenne, se guarda |
+| El diciembre operativo (video) | Instagram + LinkedIn | `video/diciembre.js` | Mismo contenido del carrusel ya publicado |
 | Esto o esto | Instagram + LinkedIn | `decisiones/` | Perenne |
 | Catálogo de capacidad | Envío directo a TIBA Group | `catalogo/` | No es pieza social |
 | Sistema de diseño | Uso interno | `design-system/` | No es pieza social |

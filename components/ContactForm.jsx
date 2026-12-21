@@ -7,6 +7,7 @@ import { C, F, HREF, METRAJES, PROJECTS } from "../lib/data";
 import { contactSource } from "../lib/source";
 
 const REQUIRED = ["nombre", "empresa", "telefono", "correo", "metraje"];
+const AUTOCOMPLETE = { nombre: "name", empresa: "organization", telefono: "tel", correo: "email" };
 
 const inputBase = (key, errors) => ({
   border: "none",
@@ -27,10 +28,13 @@ function Field({ k, label, type = "text", form, errors, upd }) {
       </label>
       <input id={k} name={k} type={type} value={form[k]} onChange={(e) => upd(k, e.target.value)}
         required={REQUIRED.includes(k)}
+        autoComplete={AUTOCOMPLETE[k]}
+        aria-invalid={!!errors[k]}
+        aria-describedby={errors[k] ? `${k}-error` : undefined}
         style={inputBase(k, errors)}
         onFocus={(e) => { e.target.style.borderBottomColor = C.blue; }}
         onBlur={(e) => { e.target.style.borderBottomColor = errors[k] ? "#ef4444" : C.navy; }} />
-      {errors[k] && <span style={{ fontFamily: F.body, fontSize: 11, color: "#ef4444" }}>{errors[k]}</span>}
+      {errors[k] && <span id={`${k}-error`} role="alert" style={{ fontFamily: F.body, fontSize: 11, color: "#ef4444" }}>{errors[k]}</span>}
     </div>
   );
 }
@@ -164,15 +168,18 @@ export default function ContactForm() {
           <label htmlFor="metraje" style={{ fontFamily: F.body, fontSize: 11, color: C.slate, textTransform: "uppercase", letterSpacing: "0.08em" }}>
             Superficie sugerida <span style={{ color: C.blue }}>*</span>
           </label>
-          <select id="metraje" name="metraje" value={form.metraje} onChange={(e) => upd("metraje", e.target.value)} required style={{
-            border: "none", borderBottom: `1.5px solid ${errors.metraje ? "#ef4444" : C.navy}`,
-            borderRadius: 0, padding: "11px 0", fontFamily: F.body, fontSize: 15,
-            color: form.metraje ? C.navy : C.slate, outline: "none", background: "transparent", width: "100%",
-          }}>
+          <select id="metraje" name="metraje" value={form.metraje} onChange={(e) => upd("metraje", e.target.value)} required
+            aria-invalid={!!errors.metraje}
+            aria-describedby={errors.metraje ? "metraje-error" : undefined}
+            style={{
+              border: "none", borderBottom: `1.5px solid ${errors.metraje ? "#ef4444" : C.navy}`,
+              borderRadius: 0, padding: "11px 0", fontFamily: F.body, fontSize: 15,
+              color: form.metraje ? C.navy : C.slate, outline: "none", background: "transparent", width: "100%",
+            }}>
             <option value="" disabled>Seleccionar rango</option>
             {METRAJES.map((m) => <option key={m} value={m}>{m}</option>)}
           </select>
-          {errors.metraje && <span style={{ fontFamily: F.body, fontSize: 11, color: "#ef4444" }}>{errors.metraje}</span>}
+          {errors.metraje && <span id="metraje-error" role="alert" style={{ fontFamily: F.body, fontSize: 11, color: "#ef4444" }}>{errors.metraje}</span>}
         </div>
 
         {/* Proyecto select */}
@@ -207,8 +214,9 @@ export default function ContactForm() {
         <div>
           <label style={{ display: "flex", alignItems: "flex-start", gap: 10, cursor: "pointer" }}>
             <input type="checkbox" name="acepto_privacidad" checked={form.ok} onChange={(e) => upd("ok", e.target.checked)}
+              className="sr-checkbox" aria-invalid={!!errors.ok} aria-describedby={errors.ok ? "ok-error" : undefined}
               style={{ position: "absolute", opacity: 0, width: 0, height: 0 }} />
-            <span aria-hidden="true" style={{
+            <span aria-hidden="true" className="sr-checkbox-box" style={{
               width: 16, height: 16, flexShrink: 0, marginTop: 2,
               border: `1.5px solid ${errors.ok ? "#ef4444" : (form.ok ? C.blue : C.navy)}`,
               backgroundColor: form.ok ? C.blue : "transparent",
@@ -221,7 +229,7 @@ export default function ContactForm() {
               Acepto la <Link href={HREF.privacidad} style={{ color: C.blue }}>política de privacidad</Link> y el tratamiento de mis datos personales
             </span>
           </label>
-          {errors.ok && <p style={{ fontFamily: F.body, fontSize: 11, color: "#ef4444", marginTop: 6 }}>{errors.ok}</p>}
+          {errors.ok && <p id="ok-error" role="alert" style={{ fontFamily: F.body, fontSize: 11, color: "#ef4444", marginTop: 6 }}>{errors.ok}</p>}
         </div>
 
         <div style={{ paddingTop: 8 }}>
@@ -234,7 +242,7 @@ export default function ContactForm() {
             onMouseLeave={(e) => { if (!sending) e.currentTarget.style.backgroundColor = C.blue; }}>
             {sending ? "Enviando…" : "Enviar solicitud"}
           </button>
-          {submitError && <p style={{ fontFamily: F.body, fontSize: 13, color: "#ef4444", marginTop: 12 }}>{submitError}</p>}
+          {submitError && <p role="alert" style={{ fontFamily: F.body, fontSize: 13, color: "#ef4444", marginTop: 12 }}>{submitError}</p>}
         </div>
       </div>
     </form>

@@ -155,7 +155,7 @@ export function EquipGrid({ title = "Equipamiento estándar en todos nuestros pr
       <div className="grid grid-cols-2 md:grid-cols-3" style={{ borderTop: `1px solid ${C.navy}`, borderLeft: `0.5px solid ${C.border}` }}>
         {EQUIP_LIST.map((t) => (
           <div key={t} style={{ padding: "18px 20px", borderRight: `0.5px solid ${C.border}`, borderBottom: `0.5px solid ${C.border}`, display: "flex", alignItems: "center", gap: 10 }}>
-            <span style={{ color: C.blue, fontSize: 15, lineHeight: 1, flexShrink: 0 }}>—</span>
+            <span aria-hidden="true" style={{ color: C.blue, fontSize: 15, lineHeight: 1, flexShrink: 0 }}>—</span>
             <span style={{ fontFamily: F.body, fontSize: 14, color: C.navy, fontWeight: 500 }}>{t}</span>
           </div>
         ))}

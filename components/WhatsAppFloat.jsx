@@ -28,6 +28,8 @@ export default function WhatsAppFloat() {
       rel="noopener noreferrer"
       aria-label="Contactar por WhatsApp"
       className="wa-float"
+      tabIndex={visible ? 0 : -1}
+      aria-hidden={!visible}
       style={{
         position: "fixed",
         right: 16,

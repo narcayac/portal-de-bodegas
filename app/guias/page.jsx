@@ -45,7 +45,7 @@ export default function GuiasPage() {
         <div style={{ ...W, padding: 0 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 18, flexWrap: "wrap" }}>
             <Link href={HREF.home} style={{ fontFamily: F.body, fontSize: 12, color: C.slateLight, textDecoration: "none" }}>Inicio</Link>
-            <span style={{ color: C.slate, fontSize: 12 }}>›</span>
+            <span aria-hidden="true" style={{ color: C.slate, fontSize: 12 }}>›</span>
             <span style={{ fontFamily: F.body, fontSize: 12, color: "white" }}>Guías</span>
           </div>
           <h1 style={{ fontFamily: F.head, fontWeight: 600, fontSize: "clamp(30px,4.2vw,50px)", color: "white", letterSpacing: "-0.015em", margin: "0 0 16px", lineHeight: 1.05 }}>

@@ -55,7 +55,7 @@ function Block({ b }) {
           <thead>
             <tr>
               {b.head.map((h) => (
-                <th key={h} style={{ fontFamily: F.mono, fontSize: 10.5, color: C.slate, textTransform: "uppercase", letterSpacing: "0.1em", textAlign: "left", padding: "10px 14px", borderBottom: `1px solid ${C.navy}`, backgroundColor: C.bgAlt }}>
+                <th key={h} scope="col" style={{ fontFamily: F.mono, fontSize: 10.5, color: C.slate, textTransform: "uppercase", letterSpacing: "0.1em", textAlign: "left", padding: "10px 14px", borderBottom: `1px solid ${C.navy}`, backgroundColor: C.bgAlt }}>
                   {h}
                 </th>
               ))}
@@ -134,7 +134,7 @@ export default function GuiaPage({ params }) {
         <div style={{ ...W, padding: 0 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 18, flexWrap: "wrap" }}>
             <Link href={HREF.home} style={{ fontFamily: F.body, fontSize: 12, color: C.slateLight, textDecoration: "none" }}>Inicio</Link>
-            <span style={{ color: C.slate, fontSize: 12 }}>›</span>
+            <span aria-hidden="true" style={{ color: C.slate, fontSize: 12 }}>›</span>
             <Link href={HREF.guias} style={{ fontFamily: F.body, fontSize: 12, color: C.slateLight, textDecoration: "none" }}>Guías</Link>
           </div>
           <div style={{ fontFamily: F.mono, fontSize: 11, color: C.blueLight, textTransform: "uppercase", letterSpacing: "0.14em", marginBottom: 14 }}>

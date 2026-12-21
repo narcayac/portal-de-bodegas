@@ -45,9 +45,9 @@ export default function SanBernardoPage() {
         <div style={{ ...W, padding: "52px var(--gutter, 40px) 0" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 20, flexWrap: "wrap" }}>
             <Link href={HREF.home} style={{ fontFamily: F.body, fontSize: 12, color: C.slate, textDecoration: "none" }}>Inicio</Link>
-            <span style={{ color: C.slate, fontSize: 12 }}>›</span>
+            <span aria-hidden="true" style={{ color: C.slate, fontSize: 12 }}>›</span>
             <Link href={HREF.bodegas} style={{ fontFamily: F.body, fontSize: 12, color: C.slate, textDecoration: "none" }}>Bodegas</Link>
-            <span style={{ color: C.slate, fontSize: 12 }}>›</span>
+            <span aria-hidden="true" style={{ color: C.slate, fontSize: 12 }}>›</span>
             <span style={{ fontFamily: F.body, fontSize: 12, color: C.navy, fontWeight: 500 }}>San Bernardo</span>
           </div>
           <h1 style={{ fontFamily: F.display, fontWeight: 800, fontSize: "clamp(32px,4.4vw,52px)", color: C.navy, letterSpacing: "-0.025em", margin: "0 0 16px", lineHeight: 1.05, maxWidth: 720 }}>

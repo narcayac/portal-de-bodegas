@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Phone } from "lucide-react";
@@ -40,13 +40,15 @@ export default function Navbar() {
   const NavLink = ({ label, href }) => {
     const active = href === "/" ? path === "/" : path.startsWith(href);
     return (
-      <Link href={href} onClick={() => setDropOpen(false)} style={{
+      <Link href={href} onClick={() => setDropOpen(false)} aria-current={active ? "page" : undefined} style={{
         fontFamily: F.body, fontSize: 13.5, fontWeight: active ? 600 : 400,
         textDecoration: "none", color: linkColor(active),
         padding: "8px 14px", letterSpacing: "0.01em", whiteSpace: "nowrap",
       }}>{label}</Link>
     );
   };
+
+  const dropRef = useRef(null);
 
   return (
     <nav style={{
@@ -65,14 +67,22 @@ export default function Navbar() {
         {/* Desktop nav (centered) */}
         <div className="hidden md:flex" style={{ flex: 1, alignItems: "center", justifyContent: "center", gap: 2 }}>
           <NavLink label="Inicio" href={HREF.home} />
-          <div style={{ position: "relative", paddingBottom: 10, marginBottom: -10 }}
-            onMouseEnter={() => setDropOpen(true)} onMouseLeave={() => setDropOpen(false)}>
-            <Link href={HREF.bodegas} style={{
+          <div ref={dropRef} style={{ position: "relative", paddingBottom: 10, marginBottom: -10 }}
+            onMouseEnter={() => setDropOpen(true)} onMouseLeave={() => setDropOpen(false)}
+            onFocus={() => setDropOpen(true)}
+            onBlur={(e) => { if (!dropRef.current?.contains(e.relatedTarget)) setDropOpen(false); }}
+            onKeyDown={(e) => {
+              if (e.key === "Escape") {
+                setDropOpen(false);
+                dropRef.current?.querySelector("a")?.focus();
+              }
+            }}>
+            <Link href={HREF.bodegas} aria-haspopup="true" aria-expanded={dropOpen} style={{
               fontFamily: F.body, fontSize: 13.5, fontWeight: isBodegas ? 600 : 400, textDecoration: "none",
               color: linkColor(isBodegas), padding: "8px 14px",
               display: "flex", alignItems: "center", gap: 4,
             }}>
-              Bodegas <ChevronDown size={12} />
+              Bodegas <ChevronDown size={12} aria-hidden="true" />
             </Link>
             {dropOpen && (
               <div style={{

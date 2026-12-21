@@ -163,3 +163,45 @@ partir de ellas y se solapan para que las transiciones no corten en
 seco. `ESC_GRAL` es el encuadre del plano general —tiene que ser al
 menos `VH / MAPA_H` para que el mapa cubra la ventana— y `ESC_ZOOM` el
 de los acercamientos.
+
+---
+
+## diciembre.js — El diciembre operativo
+
+24,4 segundos. Versión en movimiento de `../calendario/`.
+
+**Por qué existe en video y no es el carrusel exportado a mp4.** El carrusel
+tiene que mostrar el calendario como cuatro filas quietas. Acá el tiempo *pasa*:
+diciembre se enciende, enero y febrero quedan apagados al cruzar, marzo llega.
+Las barras de "buscar contra negociar" se dibujan a velocidades distintas —
+negociar llega rápido y se detiene, buscar sigue avanzando— y esa diferencia de
+ritmo dice en dos segundos lo que el gráfico estático necesita explicar.
+
+| Tiempo | Qué pasa |
+|---|---|
+| 0:00 – 0:03 | La foto retrocede desde plano cerrado; entra el titular |
+| 0:03 – 0:10 | El calendario se arma mes a mes |
+| 0:10 – 0:15 | La cifra cuenta hasta 1,21% |
+| 0:15 – 0:19 | Las dos barras se dibujan |
+| 0:19 – 0:21 | Corte a blanco: cuándo NO apurarse |
+| 0:21 – 0:24 | Cierre y CTA |
+
+**El corte a blanco a los 19 segundos no es decorativo.** Es la regla de que
+ninguna pieza puede favorecernos siempre, aplicada al formato: el cambio de
+fondo marca que lo que viene contradice lo anterior. Sin esa lámina el video es
+venta por urgencia.
+
+**La foto nunca lleva texto encima**, igual que en el carrusel: ocupa los
+primeros 1.120 px y el titular va sobre navy sólido.
+
+**La cifra cuenta desde 0,00.** Durante 1,6 segundos se ven valores intermedios
+—1,00%, 1,15%— junto al crédito de NAI Sarrà. Es la convención de cualquier
+contador animado y el valor final se sostiene 2,5 segundos, pero si alguna vez
+molesta, basta reemplazar el contador por una entrada con fundido.
+
+### Dónde va cada formato
+
+En Instagram el reel rinde bastante más que el carrusel. En LinkedIn pasa lo
+contrario: los documentos superan al video nativo. Lo razonable es **el video en
+Instagram y el PDF en LinkedIn**, que además evita publicar el mismo argumento
+dos veces en el mismo lugar. El video igual funciona en LinkedIn si se prefiere.

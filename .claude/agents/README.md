@@ -1,6 +1,8 @@
 # Equipo de agentes — Portal de Bodegas
 
-11 agentes especializados + 1 archivo de contexto compartido.
+11 agentes especializados + 1 archivo de contexto compartido, más el pack de 13 agentes de
+construcción y revisión web de [`narcayac/Websites`](https://github.com/narcayac/websites)
+(instalado como archivos sueltos en esta carpeta — ver sección abajo).
 
 ## Cómo usarlos
 
@@ -63,6 +65,36 @@ website-developer    Next.js                   →  cómo se construye
 
 **Reporte mensual al directorio:**
 `google-analytics-specialist` (datos) → `cmo` (interpretación y recomendación) → `qa-specialist` (revisión pre-envío)
+
+## Pack de construcción y revisión web (`narcayac/Websites`)
+
+13 agentes de la agencia, pensados para cualquier stack (Astro, Next.js, WordPress) — no son
+específicos de Portal de Bodegas. Documentación completa de cómo se combinan entre sí en el
+[`README` del repo de origen](https://github.com/narcayac/websites/blob/main/README.md).
+
+**Construcción:** `cms-contenido`, `copy-web`, `ui-designer`, `frontend-builder`,
+`animaciones-motion`, `formularios-integraciones`.
+**Revisión y lanzamiento:** `responsive-qa`, `accesibilidad-a11y`, `seo-tecnico`,
+`performance-cwv`, `analitica-tracking`, `deploy-check`, `migracion-relanzamiento`.
+
+Se actualizan editando `.claude/agents/` en ese repo — para traer cambios nuevos, repetir el
+`cp` de los archivos de ahí a esta carpeta (o instalar como plugin: ver su README).
+
+### Dónde se solapan con los agentes de este proyecto
+
+No fusioné ni borré ningún agente — ambos sets conviven tal cual. Mientras tanto, si una
+descripción empata, Claude puede elegir cualquiera de los dos. Usa esta guía:
+
+| Situación | Usa |
+|---|---|
+| Sistema visual / tokens / specs de **este** sitio (navy, Fraunces, los componentes ya existentes) | `website-designer` |
+| Crítica de UI o sistema de diseño genérico, sin el contexto de marca ya establecido | `ui-designer` |
+| Implementar o modificar algo en **este** Next.js (ya conoce `lib/seo.js`, `components/ui.jsx`, etc.) | `website-developer` |
+| Maquetar algo nuevo detectando el stack desde cero, o si `website-developer` no alcanza a cubrirlo (formularios, animaciones) | `frontend-builder`, `formularios-integraciones`, `animaciones-motion` |
+| Arquitectura SEO, keywords, blueprints on-page de **este** sitio | `seo-specialist` |
+| Auditoría técnica puntual (metadatos, Schema.org, sitemap, canonicals) | `seo-tecnico` |
+| Verificación final pre-publicación (marca, contenido, coherencia) | `qa-specialist` |
+| Auditorías técnicas específicas antes de lanzar (responsive, a11y, Core Web Vitals, tracking, checklist de deploy) | `responsive-qa`, `accesibilidad-a11y`, `performance-cwv`, `analitica-tracking`, `deploy-check` |
 
 ## Reglas que comparten todos
 

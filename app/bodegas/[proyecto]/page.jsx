@@ -40,7 +40,7 @@ export default function ProjectPage({ params }) {
 
   const placeSchema = {
     "@context": "https://schema.org",
-    "@type": "Place",
+    "@type": ["Place", "RealEstateListing"],
     name: project.name,
     url: `${SITE.url}/bodegas/${project.id}/`,
     description: project.description,
@@ -56,6 +56,18 @@ export default function ProjectPage({ params }) {
       "@type": "Organization",
       name: "Portal de Bodegas",
       url: SITE.url,
+    },
+    offers: {
+      "@type": "Offer",
+      url: `${SITE.url}/bodegas/${project.id}/`,
+      availability: "https://schema.org/InStock",
+      businessFunction: "https://schema.org/LeaseOut",
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price: "0.13",
+        priceCurrency: "CLF",
+        unitText: "m² al mes",
+      },
     },
   };
 

@@ -16,6 +16,25 @@ const NAV = [
   ["Contacto", HREF.contacto],
 ];
 
+// Navy navbar with white text/logo (contrasts with the white page).
+const LIGHT = true;
+
+const linkColor = (active, light = LIGHT) =>
+  light ? (active ? "white" : "rgba(255,255,255,0.7)") : (active ? C.navy : C.slate);
+
+// Hoisted outside Navbar (not redeclared every render) so its identity is
+// stable across renders — see react-hooks/static-components.
+function NavLink({ label, href, path, onNavigate }) {
+  const active = href === "/" ? path === "/" : path.startsWith(href);
+  return (
+    <Link href={href} onClick={onNavigate} style={{
+      fontFamily: F.body, fontSize: 13.5, fontWeight: active ? 600 : 400,
+      textDecoration: "none", color: linkColor(active),
+      padding: "8px 14px", letterSpacing: "0.01em", whiteSpace: "nowrap",
+    }}>{label}</Link>
+  );
+}
+
 export default function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
@@ -31,22 +50,8 @@ export default function Navbar() {
   const path = pathname === "/" ? "/" : pathname.replace(/\/$/, "") + "/";
   const isHome = path === "/";
   const isBodegas = path.startsWith("/bodegas");
-  // Navy navbar with white text/logo (contrasts with the white page).
-  const light = true;
-
-  const linkColor = (active) =>
-    light ? (active ? "white" : "rgba(255,255,255,0.7)") : (active ? C.navy : C.slate);
-
-  const NavLink = ({ label, href }) => {
-    const active = href === "/" ? path === "/" : path.startsWith(href);
-    return (
-      <Link href={href} onClick={() => setDropOpen(false)} style={{
-        fontFamily: F.body, fontSize: 13.5, fontWeight: active ? 600 : 400,
-        textDecoration: "none", color: linkColor(active),
-        padding: "8px 14px", letterSpacing: "0.01em", whiteSpace: "nowrap",
-      }}>{label}</Link>
-    );
-  };
+  const light = LIGHT;
+  const closeDropdown = () => setDropOpen(false);
 
   return (
     <nav style={{
@@ -64,7 +69,7 @@ export default function Navbar() {
 
         {/* Desktop nav (centered) */}
         <div className="hidden md:flex" style={{ flex: 1, alignItems: "center", justifyContent: "center", gap: 2 }}>
-          <NavLink label="Inicio" href={HREF.home} />
+          <NavLink label="Inicio" href={HREF.home} path={path} onNavigate={closeDropdown} />
           <div style={{ position: "relative", paddingBottom: 10, marginBottom: -10 }}
             onMouseEnter={() => setDropOpen(true)} onMouseLeave={() => setDropOpen(false)}>
             <Link href={HREF.bodegas} style={{
@@ -94,8 +99,8 @@ export default function Navbar() {
               </div>
             )}
           </div>
-          <NavLink label="Guías" href={HREF.guias} />
-          <NavLink label="Contacto" href={HREF.contacto} />
+          <NavLink label="Guías" href={HREF.guias} path={path} onNavigate={closeDropdown} />
+          <NavLink label="Contacto" href={HREF.contacto} path={path} onNavigate={closeDropdown} />
         </div>
 
         {/* Mobile nav — horizontally scrollable, no hamburger */}

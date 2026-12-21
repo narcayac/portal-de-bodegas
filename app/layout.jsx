@@ -50,7 +50,7 @@ export const metadata = {
     template: "%s | Portal de Bodegas",
   },
   description:
-    "Encuentra la bodega ideal para tu empresa. Varias alternativas disponibles en el sector sur de Santiago, distintos tamaños y trato directo, sin intermediarios.",
+    "Cinco recintos de bodegas en arriendo en San Bernardo, de 180 a 14.000 m², desde 0,13 UF/m². Trato directo con el propietario, sin comisión de corretaje.",
   applicationName: SITE.name,
   alternates: { canonical: "/" },
   openGraph: {
@@ -60,13 +60,13 @@ export const metadata = {
     locale: "es_CL",
     title: "Portal de Bodegas | Arriendo de Bodegas para Empresas",
     description:
-      "Distintas alternativas disponibles en el sector sur de Santiago. Trato directo y sin intermediarios.",
+      "Cinco recintos en San Bernardo, de 180 a 14.000 m², desde 0,13 UF/m². Trato directo, sin comisión de corretaje.",
   },
   twitter: {
     card: "summary_large_image",
     title: "Portal de Bodegas | Arriendo de Bodegas para Empresas",
     description:
-      "Arriendo de bodegas industriales en San Bernardo. Trato directo, sin intermediarios.",
+      "Bodegas industriales en arriendo en San Bernardo, desde 0,13 UF/m². Trato directo, sin comisión de corretaje.",
   },
   robots: {
     index: true,

@@ -3,9 +3,10 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown } from "lucide-react";
-import { C, F, waUrl, HREF, PROJECTS } from "../lib/data";
+import { ChevronDown, Phone } from "lucide-react";
+import { C, F, waUrl, HREF, PROJECTS, SITE, CONTACT_BTN } from "../lib/data";
 import { LogoMark, WhatsAppIcon } from "./ui";
+import ContactButton from "./ContactButton";
 
 const W = { maxWidth: 1280, margin: "0 auto", padding: "0 40px" };
 const NAV = [
@@ -32,10 +33,6 @@ export default function Navbar() {
   const isBodegas = path.startsWith("/bodegas");
   // Navy navbar with white text/logo (contrasts with the white page).
   const light = true;
-
-  // WhatsApp pill appears only on scroll — at the top of every page the hero
-  // already shows a WhatsApp button, so this avoids showing two at once.
-  const waVisible = scrolled;
 
   const linkColor = (active) =>
     light ? (active ? "white" : "rgba(255,255,255,0.7)") : (active ? C.navy : C.slate);
@@ -117,20 +114,39 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* WhatsApp — appears on scroll */}
-        <div style={{ flexShrink: 0, opacity: waVisible ? 1 : 0, transform: waVisible ? "translateY(0)" : "translateY(-6px)", pointerEvents: waVisible ? "auto" : "none", transition: "opacity .25s ease, transform .25s ease" }}>
-          <a href={waUrl("Hola, quisiera más información sobre una bodega")} target="_blank" rel="noopener noreferrer"
-            aria-label="Contactar por WhatsApp"
-            className="wa-pill"
-            style={{
-              alignItems: "center", gap: 8,
-              backgroundColor: C.wa, color: "white", textDecoration: "none",
-              borderRadius: 999, fontFamily: F.body, fontSize: 13.5, fontWeight: 600,
-              boxShadow: "0 2px 10px rgba(37,211,102,0.32)",
-            }}>
-            <WhatsAppIcon size={18} />
-            <span className="wa-label">WhatsApp</span>
-          </a>
+        {/* Phone — mobile only, always icon-only (no room to expand) */}
+        <div className="md:hidden" style={{ flexShrink: 0 }}>
+          <ContactButton
+            variant="ghost"
+            href={`tel:${SITE.phone}`}
+            icon={<Phone size={CONTACT_BTN.iconSize} aria-hidden="true" />}
+            label={SITE.phoneDisplay}
+            ariaLabel={`Llamar a Portal de Bodegas: ${SITE.phoneDisplay}`}
+            expanded={false}
+          />
+        </div>
+
+        {/* Phone + WhatsApp — desktop only. Both always visible; scroll only
+            changes their shape (icon-only ↔ pill) via `expanded`. WhatsApp is
+            desktop-only here because WhatsAppFloat.jsx already covers mobile. */}
+        <div className="hidden md:flex" style={{ alignItems: "center", gap: CONTACT_BTN.gapCluster, marginLeft: CONTACT_BTN.gapToNav, flexShrink: 0 }}>
+          <ContactButton
+            variant="ghost"
+            href={`tel:${SITE.phone}`}
+            icon={<Phone size={CONTACT_BTN.iconSize} aria-hidden="true" />}
+            label={SITE.phoneDisplay}
+            ariaLabel={`Llamar a Portal de Bodegas: ${SITE.phoneDisplay}`}
+            expanded={scrolled}
+          />
+          <ContactButton
+            variant="wa"
+            href={waUrl("Hola, quisiera más información sobre una bodega")}
+            icon={<WhatsAppIcon size={CONTACT_BTN.iconSize} />}
+            label="WhatsApp"
+            ariaLabel="Contactar por WhatsApp"
+            expanded={scrolled}
+            external
+          />
         </div>
       </div>
     </nav>

@@ -29,13 +29,6 @@ button, select, textarea, input {
   font-family: inherit;
 }
 
-/* WhatsApp pill: desktop only — on mobile the floating button takes its place.
-   Display lives here (not inline) so the media query can hide it. */
-.wa-pill { display: inline-flex; padding: 9px 16px; }
-@media (max-width: 768px) {
-  .wa-pill { display: none; }
-}
-
 /* Floating WhatsApp button: mobile only (navbar pill covers desktop) */
 .wa-float { display: none; }
 @media (max-width: 768px) {
@@ -47,6 +40,25 @@ button, select, textarea, input {
 .home-carousel { display: none; }
 @media (max-width: 768px) {
   .home-carousel { display: flex; }
+}
+
+/* Header contact buttons (phone / WhatsApp) — focus ring + larger touch target */
+.contact-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+.contact-btn:focus:not(:focus-visible) {
+  outline: none;
+}
+@media (pointer: coarse) {
+  .contact-btn {
+    position: relative;
+  }
+  .contact-btn::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+  }
 }
 
 /* Hide scrollbar on the mobile nav strip */

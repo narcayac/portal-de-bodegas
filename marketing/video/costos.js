@@ -142,12 +142,15 @@ ${PREGUNTAS.map(([n, q, f], i) => `
 <!-- 5 · Cierre -->
 <div class="cap" id="cierre" style="opacity:0">
   <div style="position:absolute;left:0;top:0;width:${W}px;height:14px;background:${C.blue}"></div>
-  <div style="position:absolute;left:80px;right:80px;top:640px" id="cierre-in">
+  <div style="position:absolute;left:80px;right:80px;top:10px;bottom:120px;
+    display:flex;flex-direction:column;justify-content:center" id="cierre-in">
     <div class="mono" style="font-size:30px;color:${C.blueLight}">SAN BERNARDO &middot; TRATO DIRECTO</div>
-    <div class="disp" style="font-size:104px;line-height:1.04;margin-top:46px">Pregunta<br>las cinco.<br>A nosotros<br>tambi&eacute;n.</div>
-    <div style="font-size:46px;font-weight:300;color:rgba(255,255,255,.86);margin-top:50px;line-height:1.38">
-      Arriendo directo con el propietario.</div>
-    <div style="display:inline-flex;align-items:center;background:${C.blue};padding:36px 58px;margin-top:56px">
+    <div class="disp" style="font-size:106px;line-height:1.04;margin-top:46px">&iquest;Necesitas<br>una bodega?</div>
+    <div class="disp" style="font-size:106px;line-height:1.04;color:${C.blueLight};margin-top:16px">Conversemos.</div>
+    <div style="font-size:46px;font-weight:300;color:rgba(255,255,255,.86);margin-top:52px;line-height:1.38">
+      Cinco recintos, de 180 a 14.000 m&sup2;.<br>Arriendo directo con el propietario.</div>
+    <div style="display:inline-flex;align-self:flex-start;align-items:center;background:${C.blue};
+      padding:36px 58px;margin-top:58px">
       <span style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:50px;color:#fff">portaldebodegas.cl</span>
     </div>
   </div>

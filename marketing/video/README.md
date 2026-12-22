@@ -220,13 +220,18 @@ diez.
 | 0:05 – 0:23 | Cinco preguntas, una por pantalla, 3,6 s cada una |
 | 0:23 – 0:26 | Las cinco juntas: el cuadro que se captura en pantalla |
 | 0:26 – 0:31 | Corte a blanco: una bodega más cara puede salir más barata |
-| 0:31 – 0:35 | Cierre: "Pregunta las cinco. A nosotros también." |
+| 0:31 – 0:35 | Cierre: "¿Necesitas una bodega? Conversemos." |
 
 **Por qué funciona siendo contraria a nuestro interés.** La pieza hace que
 cualquier arriendo —el nuestro incluido— se vea más caro que su titular de
 UF/m². Es la regla de no favorecernos siempre, y es lo que hace que se guarde en
-vez de que se pase de largo. El cierre lo dice sin rodeos: *"A nosotros
-también."*
+vez de que se pase de largo.
+
+**El cierre no sigue argumentando.** La primera versión remataba con "Pregunta
+las cinco. A nosotros también.", que era ingenioso y seguía hablando del tema.
+Un cierre no tiene que rematar el argumento: tiene que dar dónde golpear. Ahora
+dice *"¿Necesitas una bodega? Conversemos."* — una pregunta directa y una
+invitación, nada más.
 
 **Límite duro: la pieza dice QUÉ PREGUNTAR, nunca CUÁNTO.** No hay cifras
 publicadas de gastos comunes, garantías ni habilitación, y en Chile el IVA del

@@ -210,30 +210,53 @@ dos veces en el mismo lugar. El video igual funciona en LinkedIn si se prefiere.
 
 ## costos.js — Lo que no aparece en el precio por metro
 
-28 segundos. Contenido propio: el punto 9 del checklist publicado —"costos
+34,6 segundos. Contenido propio: el punto 9 del checklist publicado —"costos
 totales, no solo el canon"— nunca había salido a redes, y es el más útil de los
 diez.
 
 | Tiempo | Qué pasa |
 |---|---|
-| 0:00 – 0:04 | La foto retrocede; "El arriendo no es lo que te cuesta la bodega" |
-| 0:04 – 0:20 | Las siete líneas se apilan, una cada 2,1 s |
-| 0:20 – 0:24 | Corte a blanco: una bodega más cara puede salir más barata |
-| 0:24 – 0:28 | Cierre: "Pregunta las siete. A nosotros también." |
+| 0:00 – 0:05 | La foto retrocede; "El arriendo no es lo que te cuesta la bodega" |
+| 0:05 – 0:23 | Cinco preguntas, una por pantalla, 3,6 s cada una |
+| 0:23 – 0:26 | Las cinco juntas: el cuadro que se captura en pantalla |
+| 0:26 – 0:31 | Corte a blanco: una bodega más cara puede salir más barata |
+| 0:31 – 0:35 | Cierre: "Pregunta las cinco. A nosotros también." |
 
 **Por qué funciona siendo contraria a nuestro interés.** La pieza hace que
 cualquier arriendo —el nuestro incluido— se vea más caro que su titular de
-UF/m². Eso es exactamente la regla de no favorecernos siempre, y es lo que hace
-que se guarde en vez de que se pase de largo. Un arrendador que enseña a sumar
-los costos que no cotiza es el que termina ganando la visita. El cierre lo dice
-sin rodeos: *"A nosotros también."*
+UF/m². Es la regla de no favorecernos siempre, y es lo que hace que se guarde en
+vez de que se pase de largo. El cierre lo dice sin rodeos: *"A nosotros
+también."*
 
 **Límite duro: la pieza dice QUÉ PREGUNTAR, nunca CUÁNTO.** No hay cifras
 publicadas de gastos comunes, garantías ni habilitación, y en Chile el IVA del
-arriendo y las contribuciones dependen del inmueble y del contrato. Por eso cada
-línea es una pregunta y no un monto. Si alguna vez se agregan montos, tienen que
-venir de un documento citable.
+arriendo y las contribuciones dependen del inmueble y del contrato. Si alguna
+vez se agregan montos, tienen que venir de un documento citable.
 
-**El último cuadro de la lista muestra las siete juntas.** Es deliberado: es el
-cuadro que se captura en pantalla, que es como se guarda de verdad este tipo de
-contenido.
+### Qué se corrigió de la primera versión
+
+La primera apilaba **siete** líneas a 2,1 s, con el nombre en 50 px y la
+pregunta en 36 px, sobre fondo plano. Nati: *"apenas se lee: muy rápido, letra
+pequeña, poca foto"*. Las tres cosas eran ciertas y venían del mismo error:
+tratar un reel como una lámina de carrusel. Un carrusel se lee al ritmo del
+lector; un video, al ritmo del video.
+
+| | Antes | Ahora |
+|---|---|---|
+| Preguntas | 7 | **5** |
+| Segundos por pregunta | 2,1 | **3,6** |
+| Nombre | 50 px | **86 px** |
+| Pregunta | 36 px | **52 px** |
+| Láminas con foto | 1 de 10 | **7 de 9** |
+
+Además, cada pregunta tiene **una pantalla propia** en vez de ser una fila de
+una lista que se apila, y la foto **deriva un 6%** mientras está en pantalla:
+sin eso cada tarjeta se congela y el video vuelve a leerse como una foto.
+
+Las dos preguntas que salieron —seguros y contribuciones— viven en el caption,
+que da las siete. Es una razón real para leerlo.
+
+**Las fotos ilustran, no decoran.** "Gastos comunes" va sobre la aérea de El
+Barrancón, donde se ven los patios compartidos. "Habilitación" va sobre la nave
+vacía de Acacias Seis, que es literalmente lo que hay que habilitar antes de
+mover la primera caja. Si se cambia una pregunta, hay que volver a mirar su foto.

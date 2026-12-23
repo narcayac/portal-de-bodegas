@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Phone } from "lucide-react";
@@ -27,7 +27,7 @@ const linkColor = (active, light = LIGHT) =>
 function NavLink({ label, href, path, onNavigate }) {
   const active = href === "/" ? path === "/" : path.startsWith(href);
   return (
-    <Link href={href} onClick={onNavigate} style={{
+    <Link href={href} onClick={onNavigate} aria-current={active ? "page" : undefined} style={{
       fontFamily: F.body, fontSize: 13.5, fontWeight: active ? 600 : 400,
       textDecoration: "none", color: linkColor(active),
       padding: "8px 14px", letterSpacing: "0.01em", whiteSpace: "nowrap",
@@ -53,6 +53,8 @@ export default function Navbar() {
   const light = LIGHT;
   const closeDropdown = () => setDropOpen(false);
 
+  const dropRef = useRef(null);
+
   return (
     <nav style={{
       position: "fixed", top: 0, left: 0, right: 0, zIndex: 100,
@@ -70,14 +72,22 @@ export default function Navbar() {
         {/* Desktop nav (centered) */}
         <div className="hidden md:flex" style={{ flex: 1, alignItems: "center", justifyContent: "center", gap: 2 }}>
           <NavLink label="Inicio" href={HREF.home} path={path} onNavigate={closeDropdown} />
-          <div style={{ position: "relative", paddingBottom: 10, marginBottom: -10 }}
-            onMouseEnter={() => setDropOpen(true)} onMouseLeave={() => setDropOpen(false)}>
-            <Link href={HREF.bodegas} style={{
+          <div ref={dropRef} style={{ position: "relative", paddingBottom: 10, marginBottom: -10 }}
+            onMouseEnter={() => setDropOpen(true)} onMouseLeave={() => setDropOpen(false)}
+            onFocus={() => setDropOpen(true)}
+            onBlur={(e) => { if (!dropRef.current?.contains(e.relatedTarget)) setDropOpen(false); }}
+            onKeyDown={(e) => {
+              if (e.key === "Escape") {
+                setDropOpen(false);
+                dropRef.current?.querySelector("a")?.focus();
+              }
+            }}>
+            <Link href={HREF.bodegas} aria-haspopup="true" aria-expanded={dropOpen} style={{
               fontFamily: F.body, fontSize: 13.5, fontWeight: isBodegas ? 600 : 400, textDecoration: "none",
               color: linkColor(isBodegas), padding: "8px 14px",
               display: "flex", alignItems: "center", gap: 4,
             }}>
-              Bodegas <ChevronDown size={12} />
+              Bodegas <ChevronDown size={12} aria-hidden="true" />
             </Link>
             {dropOpen && (
               <div style={{

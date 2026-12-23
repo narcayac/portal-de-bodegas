@@ -36,16 +36,22 @@ function tagMailtoLink(a) {
 /**
  * Site-wide click listener: any click on a WhatsApp link (wa.me) is tagged
  * with its source and fires a gtag event and a Google Ads conversion; email
- * links are tagged with their source too. Renders nothing.
+ * links are tagged with their source too; phone links (tel:) fire a plain
+ * GA4 event with where the click happened, so calls show up in analytics the
+ * same way WhatsApp clicks do. Renders nothing.
  */
 export default function TrackingEvents() {
   useEffect(() => {
     rememberAdVisit();
     const onClick = (e) => {
-      const a = e.target.closest && e.target.closest('a[href*="wa.me"], a[href^="mailto:"]');
+      const a = e.target.closest && e.target.closest('a[href*="wa.me"], a[href^="mailto:"], a[href^="tel:"]');
       if (!a) return;
       if (a.href.startsWith("mailto:")) {
         tagMailtoLink(a);
+        return;
+      }
+      if (a.href.startsWith("tel:")) {
+        trackEvent("click_phone", { link_url: a.href, page: window.location.pathname });
         return;
       }
       tagWhatsAppLink(a);

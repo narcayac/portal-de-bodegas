@@ -7,6 +7,7 @@ import Footer from "../components/Footer";
 import WhatsAppFloat from "../components/WhatsAppFloat";
 import GoogleAnalytics from "../components/GoogleAnalytics";
 import TrackingEvents from "../components/TrackingEvents";
+import CookieConsentBanner from "../components/CookieConsentBanner";
 import { SITE } from "../lib/data";
 
 // Fonts are self-hosted (app/fonts/, latin subset, same files Google Fonts
@@ -103,6 +104,7 @@ export default function RootLayout({ children }) {
         <SpeedInsights />
         <GoogleAnalytics />
         <TrackingEvents />
+        <CookieConsentBanner />
       </body>
     </html>
   );

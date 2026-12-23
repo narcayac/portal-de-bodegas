@@ -23,6 +23,9 @@ export default function CookieConsentBanner() {
       // the remembered choice right away, before showing (or not) the banner.
       acceptConsent();
     } else if (stored !== "rejected") {
+      // localStorage doesn't exist during SSR, so this can't be a lazy
+      // useState initializer (would mismatch the server-rendered markup).
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setVisible(true);
     }
     const onReopen = () => setVisible(true);

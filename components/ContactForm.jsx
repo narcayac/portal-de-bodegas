@@ -53,6 +53,9 @@ export default function ContactForm() {
   const [sending, setSending] = useState(false);
   const [submitError, setSubmitError] = useState("");
 
+  // Reads browser-only APIs (location, sessionStorage) unavailable during
+  // SSR, so it can't move to a lazy useState initializer or render-time
+  // computation — this effect intentionally runs once on mount.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     // gclid: Google Ads click ID — ties each lead back to the keyword/ad that
@@ -60,6 +63,7 @@ export default function ContactForm() {
     // between the landing page and /contacto/.
     const gclid = params.get("gclid") || window.sessionStorage.getItem("gclid") || "";
     if (params.get("gclid")) window.sessionStorage.setItem("gclid", params.get("gclid"));
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time read of window.location/sessionStorage, unavailable at SSR/render time.
     setUtm({
       utm_source: params.get("utm_source") || "",
       utm_medium: params.get("utm_medium") || "",

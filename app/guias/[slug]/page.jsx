@@ -11,7 +11,8 @@ export function generateStaticParams() {
   return GUIAS.map((g) => ({ slug: g.slug }));
 }
 
-export function generateMetadata({ params }) {
+export async function generateMetadata(props) {
+  const params = await props.params;
   const g = getGuia(params.slug);
   if (!g) return {};
   return pageMeta({
@@ -92,7 +93,8 @@ function Block({ b }) {
 }
 
 // ── Page ─────────────────────────────────────────────────────────────────────
-export default function GuiaPage({ params }) {
+export default async function GuiaPage(props) {
+  const params = await props.params;
   const g = getGuia(params.slug);
   if (!g) notFound();
 

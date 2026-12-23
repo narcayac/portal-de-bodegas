@@ -16,7 +16,8 @@ export function generateStaticParams() {
   return PROJECTS.map((p) => ({ proyecto: p.id }));
 }
 
-export function generateMetadata({ params }) {
+export async function generateMetadata(props) {
+  const params = await props.params;
   const project = getProject(params.proyecto);
   if (!project) return {};
   return pageMeta({
@@ -26,7 +27,8 @@ export function generateMetadata({ params }) {
   });
 }
 
-export default function ProjectPage({ params }) {
+export default async function ProjectPage(props) {
+  const params = await props.params;
   const project = getProject(params.proyecto);
   if (!project) notFound();
   const faqs = FAQ_PROYECTO[project.id] || [];

@@ -14,7 +14,7 @@ export function ProjectGallery({ projectId, alt = "", count = 3 }) {
 
   return (
     <div>
-      <div className="nav-scroll" style={{
+      <div className="nav-scroll" tabIndex={0} role="region" aria-label={`Galería de fotos: ${alt}`} style={{
         display: "flex", gap: 12, overflowX: "auto", scrollSnapType: "x mandatory",
         WebkitOverflowScrolling: "touch", padding: "0 0 6px",
       }}>

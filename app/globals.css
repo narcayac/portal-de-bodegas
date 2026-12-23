@@ -11,7 +11,7 @@ html {
   scroll-behavior: smooth;
   --gutter: 40px;
 }
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   html { --gutter: 20px; }
   .logo-word { display: none; }
 }
@@ -31,14 +31,17 @@ button, select, textarea, input {
 
 /* Floating WhatsApp button: mobile only (navbar pill covers desktop) */
 .wa-float { display: none; }
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .wa-float { display: flex; }
 }
+/* While the cookie banner is up, lift the floating WhatsApp button clear of
+   it (the banner can run tall on narrow screens, text + stacked buttons). */
+.cookie-banner-visible .wa-float { bottom: 246px; }
 
 /* Home project carousel: mobile only — desktop shows the featured+list block.
    Display lives here (not inline) so the media query can hide it. */
 .home-carousel { display: none; }
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .home-carousel { display: flex; }
 }
 
@@ -61,12 +64,19 @@ button, select, textarea, input {
   }
 }
 
+/* Visually-hidden checkbox (ContactForm privacy box): show focus on its
+   decorative sibling, since the real input has no visible box of its own. */
+.sr-checkbox:focus-visible + .sr-checkbox-box {
+  outline: 2px solid #0685de;
+  outline-offset: 2px;
+}
+
 /* Hide scrollbar on the mobile nav strip */
 .nav-scroll { scrollbar-width: none; -ms-overflow-style: none; }
 .nav-scroll::-webkit-scrollbar { display: none; }
 
 /* Collapse two-column layouts on mobile (project page + contact page) */
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .hero-grid {
     grid-template-columns: 1fr !important;
     gap: 32px !important;

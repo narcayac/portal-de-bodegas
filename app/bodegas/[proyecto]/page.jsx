@@ -83,12 +83,12 @@ export default function ProjectPage({ params }) {
       {faqs.length > 0 && <JsonLd data={faqSchema(faqs)} />}
 
       {/* Breadcrumb */}
-      <div style={{ padding: "12px 40px", borderBottom: `0.5px solid ${C.border}` }}>
+      <div style={{ padding: "12px 40px", borderBottom: `0.5px solid ${C.border}`, scrollMarginTop: 72 }}>
         <div style={{ ...W, padding: 0, display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
           <Link href={HREF.bodegas} style={{ fontFamily: F.body, fontSize: 12, color: C.slate, textDecoration: "none" }}>Bodegas</Link>
-          <ChevronRight size={11} color={C.slateLight} />
+          <ChevronRight size={11} color={C.slateLight} aria-hidden="true" />
           <Link href={HREF.sanBernardo} style={{ fontFamily: F.body, fontSize: 12, color: C.slate, textDecoration: "none" }}>San Bernardo</Link>
-          <ChevronRight size={11} color={C.slateLight} />
+          <ChevronRight size={11} color={C.slateLight} aria-hidden="true" />
           <span style={{ fontFamily: F.body, fontSize: 12, color: C.navy, fontWeight: 500 }}>{project.name}</span>
         </div>
       </div>
@@ -182,6 +182,10 @@ export default function ProjectPage({ params }) {
               <span style={{ fontFamily: F.body, fontSize: 14, color: C.navy, fontWeight: 500 }}>{val}</span>
             </div>
           ))}
+          <div style={{ display: "grid", gridTemplateColumns: "160px 1fr", padding: "13px 0", borderBottom: `0.5px solid ${C.border}` }}>
+            <span style={{ fontFamily: F.body, fontSize: 12, color: C.slate, textTransform: "uppercase", letterSpacing: "0.07em", paddingTop: 1 }}>Valor</span>
+            <span style={{ fontFamily: F.head, fontSize: 15, color: C.blue, fontWeight: 700 }}>Desde 0,13 UF/m² al mes</span>
+          </div>
           <div style={{ display: "grid", gridTemplateColumns: "160px 1fr", padding: "13px 0", borderBottom: (project.flexible || project.expandM2) ? `0.5px solid ${C.border}` : `1px solid ${C.navy}` }}>
             <span style={{ fontFamily: F.body, fontSize: 12, color: C.slate, textTransform: "uppercase", letterSpacing: "0.07em", paddingTop: 1 }}>Disponible</span>
             <span style={{ fontFamily: F.head, fontSize: 15, color: C.blue, fontWeight: 700 }}>{surface}</span>
@@ -251,7 +255,7 @@ export default function ProjectPage({ params }) {
           <div style={{ borderTop: `0.5px solid ${C.border}`, paddingTop: 20 }}>
             {["Trato directo · sin intermediarios", "Respuesta al instante por WhatsApp", "Consulta sin compromiso"].map((t) => (
               <div key={t} style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}>
-                <div style={{ color: C.blue, fontSize: 15, lineHeight: 1 }}>—</div>
+                <div aria-hidden="true" style={{ color: C.blue, fontSize: 15, lineHeight: 1 }}>—</div>
                 <span style={{ fontFamily: F.body, fontSize: 12.5, color: C.slate, lineHeight: 1.5 }}>{t}</span>
               </div>
             ))}

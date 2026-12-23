@@ -3,6 +3,9 @@ node_modules
 .pnp
 .pnp.js
 
+# Agent worktrees (local only)
+.claude/worktrees/
+
 # Next.js
 .next
 out

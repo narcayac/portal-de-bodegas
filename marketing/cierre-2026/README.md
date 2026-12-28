@@ -58,3 +58,26 @@ teñirse.
 De paso la foto pasó a ser **una banda al medio** en vez de fondo completo, así
 la parte de arriba queda del mismo navy que la lámina 2 y ningún texto cae sobre
 la imagen, como manda la regla.
+
+## Los captions explican, no resumen
+
+La primera versión de los dos captions contaba en prosa las mismas tres láminas.
+Nati: *"puede ser que sean más insightful para que no se repita taaanto con lo
+que sale en los slides pero más bien los explique"*. Tenía razón: un caption que
+repite la pieza no le da a nadie una razón para leerlo.
+
+La reescritura parte de **una pregunta que las láminas dejan abierta y no
+responden**: si el espacio escaseó —1,21% de vacancia en clase A—, ¿por qué el
+precio no subió? En cualquier manual, escasez severa presiona el precio.
+
+La respuesta es la tesis del caption y no está en ninguna lámina: **cuando la
+oferta futura se compromete antes de existir, el mercado deja de asignar por
+precio y empieza a asignar por orden. No es un remate, es una fila.**
+
+De ahí sale la consecuencia que de verdad le sirve a quien lee: en un mercado
+que asigna por precio, el presupuesto te saca del apuro. En uno que asigna por
+orden, no compra posición. Una empresa con el doble de capacidad financiera no
+le gana a una que empezó a buscar un trimestre antes.
+
+Las cifras siguen siendo las mismas y las mismas fuentes. Lo que cambió es que
+el caption razona sobre ellas en vez de enumerarlas.

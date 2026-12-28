@@ -16,15 +16,16 @@ const fmtDate = (iso) =>
   new Date(iso + "T12:00:00").toLocaleDateString("es-CL", { year: "numeric", month: "long", day: "numeric" });
 
 export default function GuiasPage() {
+  const guias = [...GUIAS].sort((a, b) => b.date.localeCompare(a.date));
   return (
     <>
       <JsonLd data={{
         "@context": "https://schema.org",
         "@type": "ItemList",
         name: "Gu\u00edas para arrendar bodegas industriales",
-        numberOfItems: GUIAS.length,
+        numberOfItems: guias.length,
         itemListOrder: "https://schema.org/ItemListUnordered",
-        itemListElement: GUIAS.map((g, i) => ({
+        itemListElement: guias.map((g, i) => ({
           "@type": "ListItem",
           position: i + 1,
           url: `${SITE.url}/guias/${g.slug}/`,
@@ -62,7 +63,7 @@ export default function GuiasPage() {
         <div style={{ ...W }}>
           <SectionLabel>Todas las guías</SectionLabel>
           <div style={{ borderTop: `1px solid ${C.navy}` }}>
-            {GUIAS.map((g) => (
+            {guias.map((g) => (
               <Link key={g.slug} href={`/guias/${g.slug}/`} style={{
                 display: "block", textDecoration: "none",
                 padding: "28px 0", borderBottom: `0.5px solid ${C.border}`,

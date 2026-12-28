@@ -28,7 +28,7 @@ const TOTAL = 5, TOTAL_LI = 5;
 
 const cabecera = (clara) => `
 <div style="position:absolute;left:0;top:0;width:${W}px;height:92px;
-  background:${clara ? "#fff" : "rgba(255,255,255,.08)"};border-bottom:3px solid ${C.blue};z-index:3">
+  background:${clara ? "#fff" : "#152a52"};border-bottom:3px solid ${C.blue};z-index:3">
   <div style="position:absolute;left:72px;top:34px;font-family:'IBM Plex Mono',monospace;
     font-weight:700;font-size:23px;letter-spacing:.2em;color:${clara ? C.navy : "#fff"}">CIERRE 2026</div>
   <div style="position:absolute;right:72px;top:34px;font-family:'IBM Plex Mono',monospace;
@@ -77,16 +77,22 @@ const laminas = [
   ${brandRow(true, `2 / ${TOTAL}`)}
 </div>`),
 
+  // La foto va en una banda al medio, no de fondo: así la parte de arriba
+  // queda del mismo navy que la lámina 2 y ningún texto cae sobre la imagen.
   () => shell(`
-<div class="slide">
-  <img class="bg" src="${photo("bosque-catemito", 4)}">
-  <div style="position:absolute;inset:0;background:${C.navy}d9"></div>
+<div class="slide" style="background:${C.navy}">
   ${cabecera(false)}
-  <div style="position:absolute;left:72px;right:72px;top:230px">
+  <div style="position:absolute;left:72px;right:72px;top:180px">
     <div style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:72px;
       color:${C.blue};line-height:1">02</div>
-    <h2 style="font-size:70px;margin-top:34px;line-height:1.1">El built-to-suit<br>dej&oacute; de ser<br>la excepci&oacute;n.</h2>
-    <div style="width:78px;height:4px;background:${C.blue};margin:44px 0 38px"></div>
+    <h2 style="font-size:70px;margin-top:30px;line-height:1.1">El built-to-suit<br>dej&oacute; de ser la excepci&oacute;n.</h2>
+  </div>
+  <div style="position:absolute;left:0;top:540px;width:${W}px;height:330px;overflow:hidden">
+    <img class="bg" src="${photo("bosque-catemito", 4)}">
+    <div style="position:absolute;inset:0;background:${C.navy}24"></div>
+  </div>
+  <div style="position:absolute;left:72px;right:72px;top:918px">
+    <div style="width:78px;height:4px;background:${C.blue};margin-bottom:34px"></div>
     <div style="font-family:Inter,sans-serif;font-weight:300;font-size:36px;line-height:1.45;
       color:rgba(255,255,255,.9)">Por eso 6 de cada 10 m&sup2; en construcci&oacute;n ya tienen
       contrato: construir a medida con el contrato firmado de antemano pas&oacute; a ser

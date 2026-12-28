@@ -45,3 +45,16 @@ Ninguna contradice lo publicado.
 Los dos captions agradecen el año. El de LinkedIn agradece en particular a
 quienes no estuvieron de acuerdo, que es lo que de verdad mejoró los informes.
 No se promete cadencia para 2027.
+
+## La cabecera va en color sólido
+
+La primera versión de la lámina 3 usaba la foto de fondo con un velo navy, y la
+cabecera —que es `rgba(255,255,255,.08)`— se teñía con la imagen: al deslizar de
+la 2 a la 3 se notaba el salto de color en la franja de arriba. Ahora la
+cabecera oscura es **sólida (`#152a52`)**, que es exactamente el color que daba
+ese 8% de blanco sobre navy. La lámina 2 se ve igual que antes; la 3 deja de
+teñirse.
+
+De paso la foto pasó a ser **una banda al medio** en vez de fondo completo, así
+la parte de arriba queda del mismo navy que la lámina 2 y ningún texto cae sobre
+la imagen, como manda la regla.

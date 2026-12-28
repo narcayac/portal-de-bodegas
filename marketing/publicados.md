@@ -19,6 +19,7 @@ Actualizar al publicar, no después.
 
 | Pieza | Canal previsto | Carpeta | Nota |
 |---|---|---|---|
+| Cierre 2026 — tres cosas que el año dejó claras | Instagram + LinkedIn | `cierre-2026/` | Último lunes de diciembre |
 | Lo que no aparece en el precio por metro (video) | Instagram + LinkedIn | `video/costos.js` | Perenne, se guarda |
 | El diciembre operativo (video) | Instagram + LinkedIn | `video/diciembre.js` | Mismo contenido del carrusel ya publicado |
 | Esto o esto | Instagram + LinkedIn | `decisiones/` | Perenne |
